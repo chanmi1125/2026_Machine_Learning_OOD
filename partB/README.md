@@ -37,15 +37,53 @@ previously inspected official benchmark.
 ### Why 50 features
 
 On matched training-only 3-fold CV, all three classifiers improved closed-world
-accuracy and open-world macro-F1 with 50 features. The accuracy gains for
-k-NN, RF and SVM were 6.33, 1.50 and 9.43 percentage points respectively. The
-macro-F1 gains were 5.88, 12.29 and 14.90 points. A common feature input also
-makes model differences easier to interpret. Open-world false positive rates
-increased by 2.27, 1.84 and 7.73 points respectively. Part A ranked features
-using RF importance, which can favor RF. This CV compares the two fixed lists
-supplied by Part A. Since the 50-column list was selected earlier within the
-official training data, some CV validation rows may have contributed to the
-list. The final parameters were frozen before test evaluation.
+accuracy (k-NN +6.33, RF +1.50, SVM +9.43 percentage points) and open-world
+macro-F1 with 50 columns. A common feature input also makes model differences
+easier to interpret. Each width was independently tuned using the same folds
+and the same selection metric within each scenario. The 258-column comparison
+uses the official subset of the original 758-column archive, excluding the
+raw direction-sequence group.
+
+| Scenario | Model | Best parameters, 50 columns | Best parameters, 258 columns |
+|---|---|---|---|
+| Closed | k-NN | k=1, Manhattan, uniform | k=1, Manhattan, uniform |
+| Closed | RF | max_features=sqrt | max_features=0.3 |
+| Closed | SVM | C=100, gamma=scale | C=100, gamma=scale |
+| Open | k-NN | k=1, Manhattan, uniform | k=1, Manhattan, uniform |
+| Open | RF | max_features=0.1 | max_features=sqrt |
+| Open | SVM | C=100, gamma=0.1 | C=1000, gamma=scale |
+
+All RF rows use 200 trees and min_samples_leaf=1. In the saved CV folds, applying
+the open SVM's 50-column settings to 258 columns yielded macro-F1 of 5.32% and
+TPR of 3.15%. The independently tuned 258-column SVM reached 49.26% macro-F1.
+The open 50-column SVM and RF winners led their runners-up by 0.01 and 0.27
+percentage points, respectively, below their fold standard deviations of 0.72
+and 1.06 points. The chosen settings are among several that performed similarly.
+
+| Open-world CV | Macro-F1 50 / 258 | Exact-site TPR 50 / 258 | FPR 50 / 258 |
+|---|---:|---:|---:|
+| k-NN | 63.36% / 57.48% | 68.56% / 61.00% | 46.98% / 44.71% |
+| RF | 61.92% / 49.63% | 52.05% / 39.00% | 4.30% / 2.47% |
+| SVM | 64.16% / 49.26% | 60.72% / 42.23% | 22.72% / 14.98% |
+
+Macro-F1 and exact-site TPR rose for all three models, alongside higher FPR.
+In line with proposal §5.2, open-world accuracy alone misses false alarms on
+unmonitored traffic. RF had the lowest FPR on the official test (3.05% versus
+14.35% for SVM and 35.10% for k-NN), making it the practical choice among these
+models when false alarms matter most. Part A ranked columns using RF Gini
+importance fitted on monitored traces and chose the feature count by closed-world
+validation accuracy. That criterion did not directly measure monitored versus
+unmonitored separation and may help explain the trade-off.
+
+The CV compares Part A's fixed lists. Reconstructing the saved split shows
+that 79.7% of the closed CV sample and 85.4% of the open CV sample overlapped
+Part A's fit partition. Only monitored rows fed the importance model, so the
+actual open CV overlap with importance-training rows was 52.2%. An independent
+reviewer reported that selecting features without the CV rows retained 49 of 50
+columns and lowered scores by about 0.1–0.6 points in the reviewer’s separate
+run (closed RF accuracy 78.65% to 78.12%, open RF macro-F1 62.14% to 61.58%). That sensitivity check was not rerun here.
+It suggests the overlap is unlikely to reverse the observed 50-versus-258
+decision, while the fixed-list CV still has a selection-bias limitation.
 
 ### Measured compute cost
 
