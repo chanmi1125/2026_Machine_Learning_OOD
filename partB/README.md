@@ -68,9 +68,10 @@ and 1.06 points. The chosen settings are among several that performed similarly.
 
 Macro-F1 and exact-site TPR rose for all three models, alongside higher FPR.
 In line with proposal §5.2, open-world accuracy alone misses false alarms on
-unmonitored traffic. RF had the lowest FPR on the official test (3.05% versus
-14.35% for SVM and 35.10% for k-NN), making it the practical choice among these
-models when false alarms matter most. Part A ranked columns using RF Gini
+unmonitored traffic. On the official test, RF had a lower FPR than SVM
+(3.05% vs 14.35%), alongside a lower exact-site TPR (76.05% vs 80.71%).
+RF is suitable when false alarms are more costly and the lower detection
+rate is acceptable. Part A ranked columns using RF Gini
 importance fitted on monitored traces and chose the feature count by closed-world
 validation accuracy. That criterion did not directly measure monitored versus
 unmonitored separation and may help explain the trade-off.
@@ -149,8 +150,12 @@ python partB/src/export_final.py \
 
 ### Part C handoff
 
-The local `partB_final_for_partC_v2.zip` includes an embedded usage guide
-([source](HANDOFF.md)) and contains six `models/*.joblib` estimators, `final_config.json`
+Use only `partB/partB_final_for_partC_v2.zip` for the official Part C handoff.
+Repository-relative path: `partB/partB_final_for_partC_v2.zip` (excluded from Git).
+Delivery location: 공유 Drive 경로는 C팀에 전달할 때 기재.
+The unversioned ZIP is the backup. See the [delivery instructions](DELIVERY.md).
+
+The v2 ZIP includes an embedded usage guide ([source](HANDOFF.md)) and six `models/*.joblib` estimators, `final_config.json`
 with feature order and parameters, `predictions.npz`, `results.csv`,
 `run.json` and `manifest.json` with file checksums. Prefer the bundled
 predictions for confusion matrices. For each prefix `closed` or `open`, the NPZ
@@ -159,6 +164,17 @@ holds `<prefix>_row_id`, `<prefix>_y_true` and one prediction array per model
 For inference, pass the original 50 columns in the configuration order.
 The k-NN and SVM pipelines apply their saved scalers internally. Load the
 provided estimators with the recorded scikit-learn version.
+
+### Exploratory statistical comparison
+
+See the [paired comparison report](final_statistics/README.md) and
+[results CSV](final_statistics/pairwise_test.csv). This analysis uses only the
+saved official test predictions. It does not change any model or setting.
+
+The OOB tree curve in notebook 02 and `outputs/02_rf_trees_curve.*` uses the
+legacy closed-world 258-column RF with `max_features=0.3`. It does not describe
+the final 50-column RF. The existing final settings were retained without
+additional hyperparameter search, OOB analysis, or training.
 
 ## Baseline experiments
 
