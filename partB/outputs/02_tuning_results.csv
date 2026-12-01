@@ -1,0 +1,7 @@
+scenario,model,features,best_params,cv_acc,accuracy,macro_f1,fit_s,predict_s,tune_s,TPR,FPR,precision
+closed_world,kNN,selected,"{'metric': 'manhattan', 'n_neighbors': 1, 'weights': 'uniform'}",0.7656666666666666,0.8636842105263158,0.8635588979703028,0.0,1.0,4.8,,,
+closed_world,RandomForest,combined,"{'max_features': 0.3, 'min_samples_leaf': 1, 'n_estimators': 200}",0.7656666666666666,0.8763157894736842,0.8757340731854896,88.6,0.2,132.7,,,
+closed_world,SVM,selected,"{'C': 100, 'gamma': 'scale'}",0.7331666666666666,0.8568421052631578,0.8564920336920734,3.0,5.4,34.9,,,
+open_world_multi,kNN,selected,"{'metric': 'manhattan', 'n_neighbors': 3, 'weights': 'distance'}",0.6335000000000001,0.7837931034482759,0.7937586001571141,0.0,2.1,3.7,0.8460526315789474,0.3345,0.7466326056665118
+open_world_multi,RandomForest,combined,"{'max_features': 'sqrt', 'min_samples_leaf': 1, 'n_estimators': 200}",0.593,0.7941379310344827,0.7892953704388933,33.7,0.3,123.6,0.6963157894736842,0.02,0.9419722321110715
+open_world_multi,SVM,selected,"{'C': 1000, 'gamma': 'scale'}",0.6653333333333333,0.8320689655172414,0.825319847218314,14.5,10.0,42.6,0.81,0.126,0.84375

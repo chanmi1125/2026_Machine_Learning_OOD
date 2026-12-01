@@ -1,0 +1,30 @@
+{
+  "closed_world|kNN": {
+    "metric": "manhattan",
+    "n_neighbors": 1,
+    "weights": "uniform"
+  },
+  "closed_world|RandomForest": {
+    "max_features": 0.3,
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "closed_world|SVM": {
+    "C": 100,
+    "gamma": "scale"
+  },
+  "open_world_multi|kNN": {
+    "metric": "manhattan",
+    "n_neighbors": 3,
+    "weights": "distance"
+  },
+  "open_world_multi|RandomForest": {
+    "max_features": "sqrt",
+    "min_samples_leaf": 1,
+    "n_estimators": 200
+  },
+  "open_world_multi|SVM": {
+    "C": 1000,
+    "gamma": "scale"
+  }
+}

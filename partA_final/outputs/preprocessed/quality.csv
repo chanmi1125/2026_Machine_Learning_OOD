@@ -1,0 +1,3 @@
+group,traces,short,short_pct,truncated,truncated_pct
+mon,19000,354,1.8631578947368423,2209,11.626315789473685
+unmon,10000,463,4.63,1787,17.87
