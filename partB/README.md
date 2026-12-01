@@ -85,7 +85,21 @@ run (closed RF accuracy 78.65% to 78.12%, open RF macro-F1 62.14% to 61.58%). Th
 It suggests the overlap is unlikely to reverse the observed 50-versus-258
 decision, while the fixed-list CV still has a selection-bias limitation.
 
-### Measured compute cost
+### Evaluation and measured compute cost
+
+Closed-world evaluation covers the 95 monitored sites in the supplied
+archive. Open-world evaluation has 96 classes, including unmonitored traffic
+as label −1. Use the supplied archive's class counts even if the course
+announcement describes a 100-site setup. Macro-F1 includes the unmonitored
+class for open world. TPR measures exact-site identification among monitored
+traces, and FPR measures any site prediction among unmonitored traces.
+
+The final run recorded one fit and one prediction timing per model and
+scenario on the local Apple M5 Mac (10 logical CPUs, macOS ARM64). k-NN and RF
+were configured with `n_jobs=-1`. SVC has no `n_jobs` option and its libsvm
+fit runs serially. These are single wall-clock observations on the final
+split. The near-zero k-NN fit time reflects lazy learning: it stores the
+training data and does most of its work at prediction time.
 
 The table uses the median of three recorded CV fold times for fit, prediction
 and scoring together, in seconds. Each row compares the same folds and the
@@ -93,8 +107,9 @@ same parameters, using the approved 50-column model's parameters for both
 widths. The CV run used eight concurrent workers and one estimator job per
 worker where supported. These are observed batch timings, which can vary with
 parallel scheduling and hardware. The 50-column runs were faster in all six
-comparisons. The final test run measured fit and prediction separately on the
-full split for 50 columns in `final_test/results.csv`.
+comparisons. These three observations come from different folds and are not
+repeated timings on one fold. The final elapsed times are in
+`final_test/results.csv`.
 
 | Scenario | Model | 50 columns (s) | 258 columns (s) |
 |---|---|---:|---:|
