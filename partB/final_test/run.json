@@ -1,0 +1,14 @@
+{
+  "config_sha256": "6390b353fb9749aef4c54a688d1dcb8ebe1f8ef0842405ad73b89cdfa72da090",
+  "npz_sha256": "38415e579b385d912734acb38743198f00b243454ae0b14bd4d2f929ca20f51b",
+  "python": "3.14.7",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "joblib": "1.6.0",
+  "platform": "macOS-26.4-arm64-arm-64bit-Mach-O",
+  "estimator_jobs": {
+    "kNN": -1,
+    "RandomForest": -1,
+    "SVM": null
+  }
+}
