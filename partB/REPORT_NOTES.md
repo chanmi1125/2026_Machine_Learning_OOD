@@ -21,3 +21,12 @@
 - Use [final test results](final_test/results.csv) for reported scores and
   [CV winners](final_cv/best_cv.csv) for model selection evidence. The
   notebooks and `outputs/` retain earlier experiments.
+- Exploratory, Holm-adjusted accuracy comparisons favor RF over k-NN and SVM
+  in closed world and favor RF and SVM over k-NN in open world. The open-world
+  RF–SVM accuracy and macro-F1 differences were statistically inconclusive.
+  RF was more conservative on this benchmark: its FPR was 11.30 points
+  lower than SVM's (95% CI −12.90 to −9.79), alongside an exact-site TPR
+  4.66 points lower (76.05% vs 80.71%, 95% CI −5.87 to −3.47). RF is
+  suitable when false alarms are more costly and the lower detection rate is
+  acceptable. See the [statistical report](final_statistics/README.md) for
+  the limits of row-level resampling and prior test exposure.
