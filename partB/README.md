@@ -143,12 +143,14 @@ python partB/src/train_final.py \
 
 python partB/src/export_final.py \
   --config partB/final_config.json --results partB/reproduced_test \
-  --archive partB/partB_final_for_partC.zip
+  --archive partB/reproduced_partC.zip \
+  --manifest partB/reproduced_test/manifest_v2.json
 ```
 
 ### Part C handoff
 
-The local ZIP contains six `models/*.joblib` estimators, `final_config.json`
+The local `partB_final_for_partC_v2.zip` includes an embedded usage guide
+([source](HANDOFF.md)) and contains six `models/*.joblib` estimators, `final_config.json`
 with feature order and parameters, `predictions.npz`, `results.csv`,
 `run.json` and `manifest.json` with file checksums. Prefer the bundled
 predictions for confusion matrices. For each prefix `closed` or `open`, the NPZ

@@ -1,0 +1,48 @@
+{
+  "files": {
+    "final_config.json": {
+      "bytes": 2144,
+      "sha256": "6390b353fb9749aef4c54a688d1dcb8ebe1f8ef0842405ad73b89cdfa72da090"
+    },
+    "README.md": {
+      "bytes": 1519,
+      "sha256": "47649e8d065e13d6183db444f52ec40cb8849ca326b8c81edd20afe3a0181a76"
+    },
+    "results.csv": {
+      "bytes": 909,
+      "sha256": "dfaa8e736da4669c54801c2b9a3af23b94258942c17f315f121fe30c7186840f"
+    },
+    "run.json": {
+      "bytes": 392,
+      "sha256": "942c7c801532bdbdb8a60cfb4737f950f8d105906732c70ed7e781ac0edd7eea"
+    },
+    "predictions.npz": {
+      "bytes": 31447,
+      "sha256": "9542eb77dad0beb7671833ddf5cbba45c5c0cf441a600707c44bab904c05b732"
+    },
+    "models/closed_kNN.joblib": {
+      "bytes": 2542417,
+      "sha256": "7c9b9a3810f74c00b274b07fc77b30ec95095edce717175f327f1b3fa690c943"
+    },
+    "models/closed_RandomForest.joblib": {
+      "bytes": 43245776,
+      "sha256": "5ab3570dd7231d6ba1e3a721a102d651f38cd06f8f0091701f5f857b6c36ebdf"
+    },
+    "models/closed_SVM.joblib": {
+      "bytes": 5971276,
+      "sha256": "92481cbd1713852186a1b9c16b970281a7358dfad3c04f8d87dd131b0c863efe"
+    },
+    "models/open_kNN.joblib": {
+      "bytes": 3928558,
+      "sha256": "179153ae788019c91db209bb317e6c0d18a329f45bcbf0b06726972382348de5"
+    },
+    "models/open_RandomForest.joblib": {
+      "bytes": 68664734,
+      "sha256": "69e0e218b1e291368340d7f96c3b2b92ed4e41df86473c0ffdeed9fd41b04307"
+    },
+    "models/open_SVM.joblib": {
+      "bytes": 11744902,
+      "sha256": "a585eba2e8364a3ca9cd81466d0cbc4d9962ac7cdcab2252aa6d3757deb241a8"
+    }
+  }
+}
