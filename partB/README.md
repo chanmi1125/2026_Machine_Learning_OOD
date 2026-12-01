@@ -6,8 +6,27 @@ All six final models use the 50 columns in Part A's `selected_idx`, in the
 stored order. The final fit uses every official training row for each scenario
 (15,200 monitored rows in closed world and 23,200 rows in open world).
 Evaluation uses Part A's official test rows in their original order (3,800 and
-5,800 rows respectively). The earlier notebooks and `outputs/` below document
-the baseline experiments.
+5,800 rows respectively). Use `final_config.json` and `final_test/results.csv`
+for final results. The [report notes](REPORT_NOTES.md) summarize the evaluation
+for the presentation.
+
+### Legacy results and test exposure
+
+`notebooks/01_models.ipynb` (starting settings),
+`notebooks/02_tuning.ipynb` (earlier tuning), and
+`notebooks/03_feature_comparison.ipynb` (exploratory comparison) are historical.
+The corresponding files in `outputs/`, including `best_params.json` and
+`03_feature_comparison.csv`, preserve those results. For example, earlier
+settings used closed RF `max_features=0.3`, open k-NN `k=3`, and open SVM
+`C=1000`.
+
+During development, notebook 03 compared four feature sets per model on the
+official test split, notebook 02 printed test scores after tuning, and Part A
+compared its top-50 list to all columns on the same test split. The final
+decision was made separately using the matched training-only CV below. It
+supported the same direction, with 50 columns improving the primary score
+by 1.50–14.90 percentage points. The final test scores are results on the
+previously inspected official benchmark.
 
 | Model | Closed world | Open-world multi-class |
 |---|---|---|
