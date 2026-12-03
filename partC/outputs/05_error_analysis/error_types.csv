@@ -1,0 +1,22 @@
+scenario,model,outcome,n,share_of_group
+closed,kNN,monitored: confused with another site,518,0.13631578947368422
+closed,kNN,monitored: exact site right,3282,0.8636842105263158
+closed,RandomForest,monitored: confused with another site,465,0.12236842105263158
+closed,RandomForest,monitored: exact site right,3335,0.8776315789473684
+closed,SVM,monitored: confused with another site,544,0.1431578947368421
+closed,SVM,monitored: exact site right,3256,0.8568421052631578
+open,kNN,monitored: confused with another site,421,0.11078947368421052
+open,kNN,monitored: exact site right,3215,0.8460526315789474
+open,kNN,monitored: missed as unmonitored,164,0.0431578947368421
+open,kNN,unmonitored: correctly rejected,1298,0.649
+open,kNN,unmonitored: false alarm (predicted a site),702,0.351
+open,RandomForest,monitored: confused with another site,166,0.04368421052631579
+open,RandomForest,monitored: exact site right,2890,0.7605263157894737
+open,RandomForest,monitored: missed as unmonitored,744,0.1957894736842105
+open,RandomForest,unmonitored: correctly rejected,1939,0.9695
+open,RandomForest,unmonitored: false alarm (predicted a site),61,0.0305
+open,SVM,monitored: confused with another site,308,0.08105263157894736
+open,SVM,monitored: exact site right,3067,0.8071052631578948
+open,SVM,monitored: missed as unmonitored,425,0.1118421052631579
+open,SVM,unmonitored: correctly rejected,1713,0.8565
+open,SVM,unmonitored: false alarm (predicted a site),287,0.1435

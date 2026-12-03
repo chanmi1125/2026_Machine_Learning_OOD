@@ -1,0 +1,2910 @@
+{
+ "experiment": "05_error_analysis",
+ "settings": {
+  "predictions": "partB/final_test/predictions.npz",
+  "top_pairs": 30
+ },
+ "elapsed_s": 0.9,
+ "tables": {
+  "agreement.csv": [
+   {
+    "scenario": "closed",
+    "group": "all",
+    "n": 3800,
+    "share_3_of_3_models_right": 0.7989473684210526,
+    "share_2_of_3_models_right": 0.07947368421052632,
+    "share_1_of_3_models_right": 0.042368421052631576,
+    "share_0_of_3_models_right": 0.07921052631578947,
+    "share_only_kNN_right": 0.009736842105263158,
+    "share_only_RandomForest_right": 0.019473684210526317,
+    "share_only_SVM_right": 0.013157894736842105
+   },
+   {
+    "scenario": "closed",
+    "group": "monitored",
+    "n": 3800,
+    "share_3_of_3_models_right": 0.7989473684210526,
+    "share_2_of_3_models_right": 0.07947368421052632,
+    "share_1_of_3_models_right": 0.042368421052631576,
+    "share_0_of_3_models_right": 0.07921052631578947,
+    "share_only_kNN_right": 0.009736842105263158,
+    "share_only_RandomForest_right": 0.019473684210526317,
+    "share_only_SVM_right": 0.013157894736842105
+   },
+   {
+    "scenario": "open",
+    "group": "all",
+    "n": 5800,
+    "share_3_of_3_models_right": 0.6694827586206896,
+    "share_2_of_3_models_right": 0.175,
+    "share_1_of_3_models_right": 0.07637931034482759,
+    "share_0_of_3_models_right": 0.07913793103448276,
+    "share_only_kNN_right": 0.022068965517241378,
+    "share_only_RandomForest_right": 0.04017241379310345,
+    "share_only_SVM_right": 0.014137931034482758
+   },
+   {
+    "scenario": "open",
+    "group": "monitored",
+    "n": 3800,
+    "share_3_of_3_models_right": 0.7013157894736842,
+    "share_2_of_3_models_right": 0.12368421052631579,
+    "share_1_of_3_models_right": 0.06236842105263158,
+    "share_0_of_3_models_right": 0.11263157894736842,
+    "share_only_kNN_right": 0.03342105263157895,
+    "share_only_RandomForest_right": 0.01263157894736842,
+    "share_only_SVM_right": 0.01631578947368421
+   },
+   {
+    "scenario": "open",
+    "group": "unmonitored",
+    "n": 2000,
+    "share_3_of_3_models_right": 0.609,
+    "share_2_of_3_models_right": 0.2725,
+    "share_1_of_3_models_right": 0.103,
+    "share_0_of_3_models_right": 0.0155,
+    "share_only_kNN_right": 0.0005,
+    "share_only_RandomForest_right": 0.0925,
+    "share_only_SVM_right": 0.01
+   }
+  ],
+  "by_property.csv": [
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 3726,
+    "exact_site_rate": 0.8652710681696189
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 74,
+    "exact_site_rate": 0.7837837837837838
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 3358,
+    "exact_site_rate": 0.8624181060154854
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 442,
+    "exact_site_rate": 0.8733031674208145
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 950,
+    "exact_site_rate": 0.8536842105263158
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 950,
+    "exact_site_rate": 0.8578947368421053
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 950,
+    "exact_site_rate": 0.888421052631579
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 950,
+    "exact_site_rate": 0.8547368421052631
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 0,
+    "n": 380,
+    "exact_site_rate": 0.8184210526315789
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 1,
+    "n": 380,
+    "exact_site_rate": 0.9078947368421053
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 2,
+    "n": 380,
+    "exact_site_rate": 0.8736842105263158
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 3,
+    "n": 380,
+    "exact_site_rate": 0.8842105263157894
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 4,
+    "n": 380,
+    "exact_site_rate": 0.868421052631579
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 5,
+    "n": 380,
+    "exact_site_rate": 0.8736842105263158
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 6,
+    "n": 380,
+    "exact_site_rate": 0.8578947368421053
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 7,
+    "n": 380,
+    "exact_site_rate": 0.8552631578947368
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 8,
+    "n": 380,
+    "exact_site_rate": 0.8605263157894737
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 9,
+    "n": 380,
+    "exact_site_rate": 0.8368421052631579
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 3726,
+    "exact_site_rate": 0.878690284487386
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 74,
+    "exact_site_rate": 0.8243243243243243
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 3358,
+    "exact_site_rate": 0.8752233472304943
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 442,
+    "exact_site_rate": 0.8959276018099548
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 950,
+    "exact_site_rate": 0.8610526315789474
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 950,
+    "exact_site_rate": 0.8831578947368421
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 950,
+    "exact_site_rate": 0.8863157894736842
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 950,
+    "exact_site_rate": 0.88
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 0,
+    "n": 380,
+    "exact_site_rate": 0.8184210526315789
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 1,
+    "n": 380,
+    "exact_site_rate": 0.9157894736842105
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 2,
+    "n": 380,
+    "exact_site_rate": 0.868421052631579
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 3,
+    "n": 380,
+    "exact_site_rate": 0.9052631578947369
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 4,
+    "n": 380,
+    "exact_site_rate": 0.8947368421052632
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 5,
+    "n": 380,
+    "exact_site_rate": 0.8789473684210526
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 6,
+    "n": 380,
+    "exact_site_rate": 0.8789473684210526
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 7,
+    "n": 380,
+    "exact_site_rate": 0.868421052631579
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 8,
+    "n": 380,
+    "exact_site_rate": 0.881578947368421
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 9,
+    "n": 380,
+    "exact_site_rate": 0.8657894736842106
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 3726,
+    "exact_site_rate": 0.8582930756843801
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 74,
+    "exact_site_rate": 0.7837837837837838
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 3358,
+    "exact_site_rate": 0.8525908278737344
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 442,
+    "exact_site_rate": 0.8891402714932126
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 950,
+    "exact_site_rate": 0.8305263157894737
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 950,
+    "exact_site_rate": 0.8515789473684211
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 950,
+    "exact_site_rate": 0.8736842105263158
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 950,
+    "exact_site_rate": 0.871578947368421
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 0,
+    "n": 380,
+    "exact_site_rate": 0.8078947368421052
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 1,
+    "n": 380,
+    "exact_site_rate": 0.8973684210526316
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 2,
+    "n": 380,
+    "exact_site_rate": 0.868421052631579
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 3,
+    "n": 380,
+    "exact_site_rate": 0.8763157894736842
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 4,
+    "n": 380,
+    "exact_site_rate": 0.8394736842105263
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 5,
+    "n": 380,
+    "exact_site_rate": 0.8710526315789474
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 6,
+    "n": 380,
+    "exact_site_rate": 0.8394736842105263
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 7,
+    "n": 380,
+    "exact_site_rate": 0.8526315789473684
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 8,
+    "n": 380,
+    "exact_site_rate": 0.8710526315789474
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 9,
+    "n": 380,
+    "exact_site_rate": 0.8447368421052631
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 3726,
+    "exact_site_rate": 0.8486312399355878,
+    "detection_rate": 0.9594739667203436
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 74,
+    "exact_site_rate": 0.7162162162162162,
+    "detection_rate": 0.8243243243243243
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 1905,
+    "false_alarm_rate": 0.35958005249343833
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 95,
+    "false_alarm_rate": 0.17894736842105263
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 3358,
+    "exact_site_rate": 0.8490172721858249,
+    "detection_rate": 0.9603930911256701
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 442,
+    "exact_site_rate": 0.8235294117647058,
+    "detection_rate": 0.9298642533936652
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 1636,
+    "false_alarm_rate": 0.36124694376528116
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 364,
+    "false_alarm_rate": 0.30494505494505497
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 950,
+    "exact_site_rate": 0.828421052631579,
+    "detection_rate": 0.9431578947368421
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 950,
+    "exact_site_rate": 0.8515789473684211,
+    "detection_rate": 0.9757894736842105
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 950,
+    "exact_site_rate": 0.8810526315789474,
+    "detection_rate": 0.9694736842105263
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 950,
+    "exact_site_rate": 0.8231578947368421,
+    "detection_rate": 0.9389473684210526
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 500,
+    "false_alarm_rate": 0.254
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 500,
+    "false_alarm_rate": 0.432
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 500,
+    "false_alarm_rate": 0.378
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 500,
+    "false_alarm_rate": 0.34
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 0,
+    "n": 380,
+    "exact_site_rate": 0.7921052631578948,
+    "detection_rate": 0.9368421052631579
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 1,
+    "n": 380,
+    "exact_site_rate": 0.881578947368421,
+    "detection_rate": 0.9657894736842105
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 2,
+    "n": 380,
+    "exact_site_rate": 0.8578947368421053,
+    "detection_rate": 0.9657894736842105
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 3,
+    "n": 380,
+    "exact_site_rate": 0.8578947368421053,
+    "detection_rate": 0.95
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 4,
+    "n": 380,
+    "exact_site_rate": 0.85,
+    "detection_rate": 0.95
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 5,
+    "n": 380,
+    "exact_site_rate": 0.8631578947368421,
+    "detection_rate": 0.968421052631579
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 6,
+    "n": 380,
+    "exact_site_rate": 0.85,
+    "detection_rate": 0.9657894736842105
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 7,
+    "n": 380,
+    "exact_site_rate": 0.8421052631578947,
+    "detection_rate": 0.968421052631579
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 8,
+    "n": 380,
+    "exact_site_rate": 0.8368421052631579,
+    "detection_rate": 0.9342105263157895
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 9,
+    "n": 380,
+    "exact_site_rate": 0.8289473684210527,
+    "detection_rate": 0.9631578947368421
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 3726,
+    "exact_site_rate": 0.7622114868491681,
+    "detection_rate": 0.8064949006977993
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 74,
+    "exact_site_rate": 0.6756756756756757,
+    "detection_rate": 0.6891891891891891
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 1905,
+    "false_alarm_rate": 0.029396325459317585
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 95,
+    "false_alarm_rate": 0.05263157894736842
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 3358,
+    "exact_site_rate": 0.7668254913639071,
+    "detection_rate": 0.8132817153067302
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 442,
+    "exact_site_rate": 0.7126696832579186,
+    "detection_rate": 0.7352941176470589
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 1636,
+    "false_alarm_rate": 0.03300733496332518
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 364,
+    "false_alarm_rate": 0.019230769230769232
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 950,
+    "exact_site_rate": 0.7884210526315789,
+    "detection_rate": 0.8378947368421052
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 950,
+    "exact_site_rate": 0.7957894736842105,
+    "detection_rate": 0.8442105263157895
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 950,
+    "exact_site_rate": 0.7673684210526316,
+    "detection_rate": 0.8031578947368421
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 950,
+    "exact_site_rate": 0.6905263157894737,
+    "detection_rate": 0.7315789473684211
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 500,
+    "false_alarm_rate": 0.046
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 500,
+    "false_alarm_rate": 0.044
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 500,
+    "false_alarm_rate": 0.012
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 500,
+    "false_alarm_rate": 0.02
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 0,
+    "n": 380,
+    "exact_site_rate": 0.6736842105263158,
+    "detection_rate": 0.7447368421052631
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 1,
+    "n": 380,
+    "exact_site_rate": 0.8052631578947368,
+    "detection_rate": 0.8368421052631579
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 2,
+    "n": 380,
+    "exact_site_rate": 0.7710526315789473,
+    "detection_rate": 0.7947368421052632
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 3,
+    "n": 380,
+    "exact_site_rate": 0.7894736842105263,
+    "detection_rate": 0.8263157894736842
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 4,
+    "n": 380,
+    "exact_site_rate": 0.7552631578947369,
+    "detection_rate": 0.7947368421052632
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 5,
+    "n": 380,
+    "exact_site_rate": 0.7578947368421053,
+    "detection_rate": 0.8105263157894737
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 6,
+    "n": 380,
+    "exact_site_rate": 0.7710526315789473,
+    "detection_rate": 0.8184210526315789
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 7,
+    "n": 380,
+    "exact_site_rate": 0.7526315789473684,
+    "detection_rate": 0.7973684210526316
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 8,
+    "n": 380,
+    "exact_site_rate": 0.7631578947368421,
+    "detection_rate": 0.8026315789473685
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 9,
+    "n": 380,
+    "exact_site_rate": 0.7657894736842106,
+    "detection_rate": 0.8157894736842105
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 3726,
+    "exact_site_rate": 0.8097155126140634,
+    "detection_rate": 0.8910359634997316
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 74,
+    "exact_site_rate": 0.6756756756756757,
+    "detection_rate": 0.7432432432432432
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "is_short (<100 packets)",
+    "value": "False",
+    "n": 1905,
+    "false_alarm_rate": 0.14645669291338584
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "is_short (<100 packets)",
+    "value": "True",
+    "n": 95,
+    "false_alarm_rate": 0.08421052631578947
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 3358,
+    "exact_site_rate": 0.8088147706968434,
+    "detection_rate": 0.8918999404407385
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 442,
+    "exact_site_rate": 0.7941176470588235,
+    "detection_rate": 0.8597285067873304
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "False",
+    "n": 1636,
+    "false_alarm_rate": 0.14425427872860636
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "is_truncated (raw length >= 9900)",
+    "value": "True",
+    "n": 364,
+    "false_alarm_rate": 0.1401098901098901
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 950,
+    "exact_site_rate": 0.7757894736842105,
+    "detection_rate": 0.8726315789473684
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 950,
+    "exact_site_rate": 0.8210526315789474,
+    "detection_rate": 0.9231578947368421
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 950,
+    "exact_site_rate": 0.8442105263157895,
+    "detection_rate": 0.9031578947368422
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 950,
+    "exact_site_rate": 0.7873684210526316,
+    "detection_rate": 0.8536842105263158
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q1 shortest",
+    "n": 500,
+    "false_alarm_rate": 0.128
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q2",
+    "n": 500,
+    "false_alarm_rate": 0.18
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q3",
+    "n": 500,
+    "false_alarm_rate": 0.118
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "unmonitored",
+    "property": "length quartile (within group)",
+    "value": "Q4 longest",
+    "n": 500,
+    "false_alarm_rate": 0.148
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 0,
+    "n": 380,
+    "exact_site_rate": 0.7315789473684211,
+    "detection_rate": 0.85
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 1,
+    "n": 380,
+    "exact_site_rate": 0.8473684210526315,
+    "detection_rate": 0.9105263157894737
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 2,
+    "n": 380,
+    "exact_site_rate": 0.8052631578947368,
+    "detection_rate": 0.8710526315789474
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 3,
+    "n": 380,
+    "exact_site_rate": 0.8236842105263158,
+    "detection_rate": 0.8921052631578947
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 4,
+    "n": 380,
+    "exact_site_rate": 0.8078947368421052,
+    "detection_rate": 0.8947368421052632
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 5,
+    "n": 380,
+    "exact_site_rate": 0.8236842105263158,
+    "detection_rate": 0.9131578947368421
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 6,
+    "n": 380,
+    "exact_site_rate": 0.8078947368421052,
+    "detection_rate": 0.8868421052631579
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 7,
+    "n": 380,
+    "exact_site_rate": 0.8157894736842105,
+    "detection_rate": 0.8947368421052632
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 8,
+    "n": 380,
+    "exact_site_rate": 0.8131578947368421,
+    "detection_rate": 0.8921052631578947
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "group": "monitored",
+    "property": "subpage",
+    "value": 9,
+    "n": 380,
+    "exact_site_rate": 0.7947368421052632,
+    "detection_rate": 0.8763157894736842
+   }
+  ],
+  "confused_pairs.csv": [
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 32,
+    "predicted_site": 89,
+    "n": 5,
+    "share_of_true_site_test": 0.125
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 77,
+    "predicted_site": 63,
+    "n": 5,
+    "share_of_true_site_test": 0.125
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 26,
+    "predicted_site": 25,
+    "n": 4,
+    "share_of_true_site_test": 0.1
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 19,
+    "predicted_site": 94,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 24,
+    "predicted_site": 53,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 38,
+    "predicted_site": 77,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 45,
+    "predicted_site": 69,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 47,
+    "predicted_site": 91,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 68,
+    "predicted_site": 46,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 89,
+    "predicted_site": 32,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 92,
+    "predicted_site": 48,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 1,
+    "predicted_site": 88,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 1,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 6,
+    "predicted_site": 9,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 9,
+    "predicted_site": 13,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 11,
+    "predicted_site": 42,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 11,
+    "predicted_site": 61,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 11,
+    "predicted_site": 34,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 13,
+    "predicted_site": 88,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 13,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 14,
+    "predicted_site": 75,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 14,
+    "predicted_site": 51,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 15,
+    "predicted_site": 17,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 21,
+    "predicted_site": 88,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 22,
+    "predicted_site": 94,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 23,
+    "predicted_site": 28,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 25,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 25,
+    "predicted_site": 23,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 25,
+    "predicted_site": 82,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "true_site": 33,
+    "predicted_site": 5,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 0,
+    "predicted_site": 57,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 48,
+    "predicted_site": 52,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 69,
+    "predicted_site": 21,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 88,
+    "predicted_site": 65,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 1,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 3,
+    "predicted_site": 44,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 11,
+    "predicted_site": 34,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 13,
+    "predicted_site": 68,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 14,
+    "predicted_site": 51,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 14,
+    "predicted_site": 25,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 24,
+    "predicted_site": 30,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 25,
+    "predicted_site": 57,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 32,
+    "predicted_site": 89,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 33,
+    "predicted_site": 64,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 34,
+    "predicted_site": 55,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 36,
+    "predicted_site": 47,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 38,
+    "predicted_site": 77,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 40,
+    "predicted_site": 78,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 42,
+    "predicted_site": 85,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 45,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 46,
+    "predicted_site": 55,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 52,
+    "predicted_site": 14,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 55,
+    "predicted_site": 58,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 61,
+    "predicted_site": 41,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 65,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 67,
+    "predicted_site": 76,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 68,
+    "predicted_site": 55,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 72,
+    "predicted_site": 92,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 77,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "true_site": 77,
+    "predicted_site": 69,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 32,
+    "predicted_site": 89,
+    "n": 4,
+    "share_of_true_site_test": 0.1
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 11,
+    "predicted_site": 34,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 53,
+    "predicted_site": 24,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 75,
+    "predicted_site": 92,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 77,
+    "predicted_site": 63,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 83,
+    "predicted_site": 61,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 83,
+    "predicted_site": 24,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 1,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 1,
+    "predicted_site": 14,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 4,
+    "predicted_site": 22,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 9,
+    "predicted_site": 14,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 11,
+    "predicted_site": 22,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 14,
+    "predicted_site": 75,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 14,
+    "predicted_site": 51,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 21,
+    "predicted_site": 88,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 23,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 24,
+    "predicted_site": 39,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 26,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 30,
+    "predicted_site": 47,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 34,
+    "predicted_site": 33,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 38,
+    "predicted_site": 24,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 40,
+    "predicted_site": 78,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 40,
+    "predicted_site": 5,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 40,
+    "predicted_site": 54,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 51,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 52,
+    "predicted_site": 14,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 55,
+    "predicted_site": 74,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 61,
+    "predicted_site": 41,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 64,
+    "predicted_site": 34,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "true_site": 66,
+    "predicted_site": 33,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 32,
+    "predicted_site": 89,
+    "n": 5,
+    "share_of_true_site_test": 0.125
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 77,
+    "predicted_site": 63,
+    "n": 5,
+    "share_of_true_site_test": 0.125
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 26,
+    "predicted_site": 25,
+    "n": 4,
+    "share_of_true_site_test": 0.1
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 24,
+    "predicted_site": 53,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 38,
+    "predicted_site": 77,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 45,
+    "predicted_site": 69,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 68,
+    "predicted_site": 46,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 1,
+    "predicted_site": 90,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 1,
+    "predicted_site": 88,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 6,
+    "predicted_site": 9,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 9,
+    "predicted_site": 13,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 11,
+    "predicted_site": 42,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 11,
+    "predicted_site": 61,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 11,
+    "predicted_site": 34,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 13,
+    "predicted_site": 88,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 14,
+    "predicted_site": 51,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 15,
+    "predicted_site": 17,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 19,
+    "predicted_site": 94,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 21,
+    "predicted_site": 88,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 23,
+    "predicted_site": 28,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 25,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 25,
+    "predicted_site": 82,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 33,
+    "predicted_site": 5,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 42,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 45,
+    "predicted_site": 22,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 45,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 47,
+    "predicted_site": 91,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 50,
+    "predicted_site": 79,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 50,
+    "predicted_site": 28,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "true_site": 51,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 14,
+    "predicted_site": 51,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 32,
+    "predicted_site": 89,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 3,
+    "predicted_site": 44,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 9,
+    "predicted_site": 72,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 11,
+    "predicted_site": 34,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 13,
+    "predicted_site": 29,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 14,
+    "predicted_site": 38,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 21,
+    "predicted_site": 69,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 50,
+    "predicted_site": 55,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 51,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 61,
+    "predicted_site": 41,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 67,
+    "predicted_site": 76,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 77,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 77,
+    "predicted_site": 63,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 92,
+    "predicted_site": 84,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 0,
+    "predicted_site": 46,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 0,
+    "predicted_site": 13,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 1,
+    "predicted_site": 38,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 1,
+    "predicted_site": 7,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 1,
+    "predicted_site": 88,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 1,
+    "predicted_site": 32,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 3,
+    "predicted_site": 57,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 5,
+    "predicted_site": 72,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 5,
+    "predicted_site": 23,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 9,
+    "predicted_site": 94,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 9,
+    "predicted_site": 51,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 11,
+    "predicted_site": 45,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 11,
+    "predicted_site": 7,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 13,
+    "predicted_site": 77,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "true_site": 13,
+    "predicted_site": 85,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 77,
+    "predicted_site": 63,
+    "n": 4,
+    "share_of_true_site_test": 0.1
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 75,
+    "predicted_site": 92,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 83,
+    "predicted_site": 24,
+    "n": 3,
+    "share_of_true_site_test": 0.075
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 1,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 11,
+    "predicted_site": 34,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 23,
+    "predicted_site": 60,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 26,
+    "predicted_site": 25,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 32,
+    "predicted_site": 77,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 32,
+    "predicted_site": 89,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 33,
+    "predicted_site": 5,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 34,
+    "predicted_site": 13,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 40,
+    "predicted_site": 78,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 45,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 51,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 52,
+    "predicted_site": 14,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 59,
+    "predicted_site": 23,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 67,
+    "predicted_site": 61,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 70,
+    "predicted_site": 7,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 77,
+    "predicted_site": 32,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 77,
+    "predicted_site": 69,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 82,
+    "predicted_site": 45,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 83,
+    "predicted_site": 30,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 92,
+    "predicted_site": 48,
+    "n": 2,
+    "share_of_true_site_test": 0.05
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 0,
+    "predicted_site": 14,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 0,
+    "predicted_site": 2,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 0,
+    "predicted_site": 39,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 1,
+    "predicted_site": 38,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 1,
+    "predicted_site": 90,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 1,
+    "predicted_site": 88,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "true_site": 1,
+    "predicted_site": 14,
+    "n": 1,
+    "share_of_true_site_test": 0.025
+   }
+  ],
+  "error_types.csv": [
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "outcome": "monitored: confused with another site",
+    "n": 518,
+    "share_of_group": 0.13631578947368422
+   },
+   {
+    "scenario": "closed",
+    "model": "kNN",
+    "outcome": "monitored: exact site right",
+    "n": 3282,
+    "share_of_group": 0.8636842105263158
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "outcome": "monitored: confused with another site",
+    "n": 465,
+    "share_of_group": 0.12236842105263158
+   },
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "outcome": "monitored: exact site right",
+    "n": 3335,
+    "share_of_group": 0.8776315789473684
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "outcome": "monitored: confused with another site",
+    "n": 544,
+    "share_of_group": 0.1431578947368421
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "outcome": "monitored: exact site right",
+    "n": 3256,
+    "share_of_group": 0.8568421052631578
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "outcome": "monitored: confused with another site",
+    "n": 421,
+    "share_of_group": 0.11078947368421052
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "outcome": "monitored: exact site right",
+    "n": 3215,
+    "share_of_group": 0.8460526315789474
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "outcome": "monitored: missed as unmonitored",
+    "n": 164,
+    "share_of_group": 0.0431578947368421
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "outcome": "unmonitored: correctly rejected",
+    "n": 1298,
+    "share_of_group": 0.649
+   },
+   {
+    "scenario": "open",
+    "model": "kNN",
+    "outcome": "unmonitored: false alarm (predicted a site)",
+    "n": 702,
+    "share_of_group": 0.351
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "outcome": "monitored: confused with another site",
+    "n": 166,
+    "share_of_group": 0.04368421052631579
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "outcome": "monitored: exact site right",
+    "n": 2890,
+    "share_of_group": 0.7605263157894737
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "outcome": "monitored: missed as unmonitored",
+    "n": 744,
+    "share_of_group": 0.1957894736842105
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "outcome": "unmonitored: correctly rejected",
+    "n": 1939,
+    "share_of_group": 0.9695
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "outcome": "unmonitored: false alarm (predicted a site)",
+    "n": 61,
+    "share_of_group": 0.0305
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "outcome": "monitored: confused with another site",
+    "n": 308,
+    "share_of_group": 0.08105263157894736
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "outcome": "monitored: exact site right",
+    "n": 3067,
+    "share_of_group": 0.8071052631578948
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "outcome": "monitored: missed as unmonitored",
+    "n": 425,
+    "share_of_group": 0.1118421052631579
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "outcome": "unmonitored: correctly rejected",
+    "n": 1713,
+    "share_of_group": 0.8565
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "outcome": "unmonitored: false alarm (predicted a site)",
+    "n": 287,
+    "share_of_group": 0.1435
+   }
+  ]
+ },
+ "csv_only_tables_n_rows": {
+  "per_site.csv": 570
+ }
+}

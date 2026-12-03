@@ -1,0 +1,133 @@
+scenario,model,group,property,value,n,exact_site_rate,detection_rate,false_alarm_rate
+closed,kNN,monitored,is_short (<100 packets),False,3726,0.8652710681696189,,
+closed,kNN,monitored,is_short (<100 packets),True,74,0.7837837837837838,,
+closed,kNN,monitored,is_truncated (raw length >= 9900),False,3358,0.8624181060154854,,
+closed,kNN,monitored,is_truncated (raw length >= 9900),True,442,0.8733031674208145,,
+closed,kNN,monitored,length quartile (within group),Q1 shortest,950,0.8536842105263158,,
+closed,kNN,monitored,length quartile (within group),Q2,950,0.8578947368421053,,
+closed,kNN,monitored,length quartile (within group),Q3,950,0.888421052631579,,
+closed,kNN,monitored,length quartile (within group),Q4 longest,950,0.8547368421052631,,
+closed,kNN,monitored,subpage,0,380,0.8184210526315789,,
+closed,kNN,monitored,subpage,1,380,0.9078947368421053,,
+closed,kNN,monitored,subpage,2,380,0.8736842105263158,,
+closed,kNN,monitored,subpage,3,380,0.8842105263157894,,
+closed,kNN,monitored,subpage,4,380,0.868421052631579,,
+closed,kNN,monitored,subpage,5,380,0.8736842105263158,,
+closed,kNN,monitored,subpage,6,380,0.8578947368421053,,
+closed,kNN,monitored,subpage,7,380,0.8552631578947368,,
+closed,kNN,monitored,subpage,8,380,0.8605263157894737,,
+closed,kNN,monitored,subpage,9,380,0.8368421052631579,,
+closed,RandomForest,monitored,is_short (<100 packets),False,3726,0.878690284487386,,
+closed,RandomForest,monitored,is_short (<100 packets),True,74,0.8243243243243243,,
+closed,RandomForest,monitored,is_truncated (raw length >= 9900),False,3358,0.8752233472304943,,
+closed,RandomForest,monitored,is_truncated (raw length >= 9900),True,442,0.8959276018099548,,
+closed,RandomForest,monitored,length quartile (within group),Q1 shortest,950,0.8610526315789474,,
+closed,RandomForest,monitored,length quartile (within group),Q2,950,0.8831578947368421,,
+closed,RandomForest,monitored,length quartile (within group),Q3,950,0.8863157894736842,,
+closed,RandomForest,monitored,length quartile (within group),Q4 longest,950,0.88,,
+closed,RandomForest,monitored,subpage,0,380,0.8184210526315789,,
+closed,RandomForest,monitored,subpage,1,380,0.9157894736842105,,
+closed,RandomForest,monitored,subpage,2,380,0.868421052631579,,
+closed,RandomForest,monitored,subpage,3,380,0.9052631578947369,,
+closed,RandomForest,monitored,subpage,4,380,0.8947368421052632,,
+closed,RandomForest,monitored,subpage,5,380,0.8789473684210526,,
+closed,RandomForest,monitored,subpage,6,380,0.8789473684210526,,
+closed,RandomForest,monitored,subpage,7,380,0.868421052631579,,
+closed,RandomForest,monitored,subpage,8,380,0.881578947368421,,
+closed,RandomForest,monitored,subpage,9,380,0.8657894736842106,,
+closed,SVM,monitored,is_short (<100 packets),False,3726,0.8582930756843801,,
+closed,SVM,monitored,is_short (<100 packets),True,74,0.7837837837837838,,
+closed,SVM,monitored,is_truncated (raw length >= 9900),False,3358,0.8525908278737344,,
+closed,SVM,monitored,is_truncated (raw length >= 9900),True,442,0.8891402714932126,,
+closed,SVM,monitored,length quartile (within group),Q1 shortest,950,0.8305263157894737,,
+closed,SVM,monitored,length quartile (within group),Q2,950,0.8515789473684211,,
+closed,SVM,monitored,length quartile (within group),Q3,950,0.8736842105263158,,
+closed,SVM,monitored,length quartile (within group),Q4 longest,950,0.871578947368421,,
+closed,SVM,monitored,subpage,0,380,0.8078947368421052,,
+closed,SVM,monitored,subpage,1,380,0.8973684210526316,,
+closed,SVM,monitored,subpage,2,380,0.868421052631579,,
+closed,SVM,monitored,subpage,3,380,0.8763157894736842,,
+closed,SVM,monitored,subpage,4,380,0.8394736842105263,,
+closed,SVM,monitored,subpage,5,380,0.8710526315789474,,
+closed,SVM,monitored,subpage,6,380,0.8394736842105263,,
+closed,SVM,monitored,subpage,7,380,0.8526315789473684,,
+closed,SVM,monitored,subpage,8,380,0.8710526315789474,,
+closed,SVM,monitored,subpage,9,380,0.8447368421052631,,
+open,kNN,monitored,is_short (<100 packets),False,3726,0.8486312399355878,0.9594739667203436,
+open,kNN,monitored,is_short (<100 packets),True,74,0.7162162162162162,0.8243243243243243,
+open,kNN,unmonitored,is_short (<100 packets),False,1905,,,0.35958005249343833
+open,kNN,unmonitored,is_short (<100 packets),True,95,,,0.17894736842105263
+open,kNN,monitored,is_truncated (raw length >= 9900),False,3358,0.8490172721858249,0.9603930911256701,
+open,kNN,monitored,is_truncated (raw length >= 9900),True,442,0.8235294117647058,0.9298642533936652,
+open,kNN,unmonitored,is_truncated (raw length >= 9900),False,1636,,,0.36124694376528116
+open,kNN,unmonitored,is_truncated (raw length >= 9900),True,364,,,0.30494505494505497
+open,kNN,monitored,length quartile (within group),Q1 shortest,950,0.828421052631579,0.9431578947368421,
+open,kNN,monitored,length quartile (within group),Q2,950,0.8515789473684211,0.9757894736842105,
+open,kNN,monitored,length quartile (within group),Q3,950,0.8810526315789474,0.9694736842105263,
+open,kNN,monitored,length quartile (within group),Q4 longest,950,0.8231578947368421,0.9389473684210526,
+open,kNN,unmonitored,length quartile (within group),Q1 shortest,500,,,0.254
+open,kNN,unmonitored,length quartile (within group),Q2,500,,,0.432
+open,kNN,unmonitored,length quartile (within group),Q3,500,,,0.378
+open,kNN,unmonitored,length quartile (within group),Q4 longest,500,,,0.34
+open,kNN,monitored,subpage,0,380,0.7921052631578948,0.9368421052631579,
+open,kNN,monitored,subpage,1,380,0.881578947368421,0.9657894736842105,
+open,kNN,monitored,subpage,2,380,0.8578947368421053,0.9657894736842105,
+open,kNN,monitored,subpage,3,380,0.8578947368421053,0.95,
+open,kNN,monitored,subpage,4,380,0.85,0.95,
+open,kNN,monitored,subpage,5,380,0.8631578947368421,0.968421052631579,
+open,kNN,monitored,subpage,6,380,0.85,0.9657894736842105,
+open,kNN,monitored,subpage,7,380,0.8421052631578947,0.968421052631579,
+open,kNN,monitored,subpage,8,380,0.8368421052631579,0.9342105263157895,
+open,kNN,monitored,subpage,9,380,0.8289473684210527,0.9631578947368421,
+open,RandomForest,monitored,is_short (<100 packets),False,3726,0.7622114868491681,0.8064949006977993,
+open,RandomForest,monitored,is_short (<100 packets),True,74,0.6756756756756757,0.6891891891891891,
+open,RandomForest,unmonitored,is_short (<100 packets),False,1905,,,0.029396325459317585
+open,RandomForest,unmonitored,is_short (<100 packets),True,95,,,0.05263157894736842
+open,RandomForest,monitored,is_truncated (raw length >= 9900),False,3358,0.7668254913639071,0.8132817153067302,
+open,RandomForest,monitored,is_truncated (raw length >= 9900),True,442,0.7126696832579186,0.7352941176470589,
+open,RandomForest,unmonitored,is_truncated (raw length >= 9900),False,1636,,,0.03300733496332518
+open,RandomForest,unmonitored,is_truncated (raw length >= 9900),True,364,,,0.019230769230769232
+open,RandomForest,monitored,length quartile (within group),Q1 shortest,950,0.7884210526315789,0.8378947368421052,
+open,RandomForest,monitored,length quartile (within group),Q2,950,0.7957894736842105,0.8442105263157895,
+open,RandomForest,monitored,length quartile (within group),Q3,950,0.7673684210526316,0.8031578947368421,
+open,RandomForest,monitored,length quartile (within group),Q4 longest,950,0.6905263157894737,0.7315789473684211,
+open,RandomForest,unmonitored,length quartile (within group),Q1 shortest,500,,,0.046
+open,RandomForest,unmonitored,length quartile (within group),Q2,500,,,0.044
+open,RandomForest,unmonitored,length quartile (within group),Q3,500,,,0.012
+open,RandomForest,unmonitored,length quartile (within group),Q4 longest,500,,,0.02
+open,RandomForest,monitored,subpage,0,380,0.6736842105263158,0.7447368421052631,
+open,RandomForest,monitored,subpage,1,380,0.8052631578947368,0.8368421052631579,
+open,RandomForest,monitored,subpage,2,380,0.7710526315789473,0.7947368421052632,
+open,RandomForest,monitored,subpage,3,380,0.7894736842105263,0.8263157894736842,
+open,RandomForest,monitored,subpage,4,380,0.7552631578947369,0.7947368421052632,
+open,RandomForest,monitored,subpage,5,380,0.7578947368421053,0.8105263157894737,
+open,RandomForest,monitored,subpage,6,380,0.7710526315789473,0.8184210526315789,
+open,RandomForest,monitored,subpage,7,380,0.7526315789473684,0.7973684210526316,
+open,RandomForest,monitored,subpage,8,380,0.7631578947368421,0.8026315789473685,
+open,RandomForest,monitored,subpage,9,380,0.7657894736842106,0.8157894736842105,
+open,SVM,monitored,is_short (<100 packets),False,3726,0.8097155126140634,0.8910359634997316,
+open,SVM,monitored,is_short (<100 packets),True,74,0.6756756756756757,0.7432432432432432,
+open,SVM,unmonitored,is_short (<100 packets),False,1905,,,0.14645669291338584
+open,SVM,unmonitored,is_short (<100 packets),True,95,,,0.08421052631578947
+open,SVM,monitored,is_truncated (raw length >= 9900),False,3358,0.8088147706968434,0.8918999404407385,
+open,SVM,monitored,is_truncated (raw length >= 9900),True,442,0.7941176470588235,0.8597285067873304,
+open,SVM,unmonitored,is_truncated (raw length >= 9900),False,1636,,,0.14425427872860636
+open,SVM,unmonitored,is_truncated (raw length >= 9900),True,364,,,0.1401098901098901
+open,SVM,monitored,length quartile (within group),Q1 shortest,950,0.7757894736842105,0.8726315789473684,
+open,SVM,monitored,length quartile (within group),Q2,950,0.8210526315789474,0.9231578947368421,
+open,SVM,monitored,length quartile (within group),Q3,950,0.8442105263157895,0.9031578947368422,
+open,SVM,monitored,length quartile (within group),Q4 longest,950,0.7873684210526316,0.8536842105263158,
+open,SVM,unmonitored,length quartile (within group),Q1 shortest,500,,,0.128
+open,SVM,unmonitored,length quartile (within group),Q2,500,,,0.18
+open,SVM,unmonitored,length quartile (within group),Q3,500,,,0.118
+open,SVM,unmonitored,length quartile (within group),Q4 longest,500,,,0.148
+open,SVM,monitored,subpage,0,380,0.7315789473684211,0.85,
+open,SVM,monitored,subpage,1,380,0.8473684210526315,0.9105263157894737,
+open,SVM,monitored,subpage,2,380,0.8052631578947368,0.8710526315789474,
+open,SVM,monitored,subpage,3,380,0.8236842105263158,0.8921052631578947,
+open,SVM,monitored,subpage,4,380,0.8078947368421052,0.8947368421052632,
+open,SVM,monitored,subpage,5,380,0.8236842105263158,0.9131578947368421,
+open,SVM,monitored,subpage,6,380,0.8078947368421052,0.8868421052631579,
+open,SVM,monitored,subpage,7,380,0.8157894736842105,0.8947368421052632,
+open,SVM,monitored,subpage,8,380,0.8131578947368421,0.8921052631578947,
+open,SVM,monitored,subpage,9,380,0.7947368421052632,0.8763157894736842,

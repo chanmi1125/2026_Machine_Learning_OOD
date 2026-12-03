@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part C 실험 결과</title>
+<style>
+:root { color-scheme: light; --bg:#fafafa; --surface:#ffffff; --text:#191919; --text2:#666666; --line:#e4e4e4;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#111111; --surface:#191919; --text:#efefef;
+  --text2:#9c9c9c; --line:#333333; --c1:#338ced; --c2:#e76624; --c3:#00a888; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 "Segoe UI","Malgun Gothic",system-ui,sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:24px 20px 80px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:0 0 8px; } h3 { font-size:14px; margin:24px 0 8px; }
+p { margin:0 0 12px; } .meta, .note { color:var(--text2); font-size:12.5px; }
+nav { padding:0 0 12px; } a { color:var(--c1); }
+nav a { display:inline-block; margin-right:6px; padding:2px 10px; border:1px solid var(--line); border-radius:12px; color:var(--text); text-decoration:none; }
+nav a.cur { border-color:var(--text); font-weight:600; }
+section { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:20px; }
+.caveats li { margin-bottom:6px; }
+.guide { background:var(--bg); border-left:3px solid var(--text2); border-radius:4px; padding:10px 14px; margin:8px 0 16px; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:0; }
+dt { color:var(--text2); font-weight:600; white-space:nowrap; } dd { margin:0; } dd ul { margin:0; padding-left:18px; }
+section > h3 a { font-size:15px; }
+.tw { overflow-x:auto; } table { border-collapse:collapse; font-size:12.5px; white-space:nowrap; }
+th, td { padding:4px 10px; border-bottom:1px solid var(--line); text-align:left; }
+th { color:var(--text2); font-weight:600; }
+td.n { text-align:right; font-variant-numeric:tabular-nums; } tbody tr:hover { background:var(--bg); }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:16px; margin-bottom:12px; }
+figure { margin:0; } figcaption { font-weight:600; font-size:13px; }
+.legend { font-size:12px; color:var(--text2); margin:2px 0; } .legend span { margin-right:14px; }
+.sw { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+.sw.c1 { background:var(--c1); } .sw.c2 { background:var(--c2); } .sw.c3 { background:var(--c3); }
+svg { width:100%; height:auto; display:block; }
+.grid { stroke:var(--line); stroke-width:1; } .axis { stroke:var(--text2); stroke-width:1; }
+.tick { fill:var(--text2); font-size:11px; } .lab { fill:var(--text2); font-size:11.5px; } .end { fill:var(--text); font-size:11.5px; }
+.ln { fill:none; stroke-width:2; stroke-linejoin:round; } .pt { stroke:var(--surface); stroke-width:2; }
+.own { fill:var(--surface); stroke-width:3; }
+.ln.c1, .own.c1 { stroke:var(--c1); } .ln.c2, .own.c2 { stroke:var(--c2); } .ln.c3, .own.c3 { stroke:var(--c3); }
+.pt.c1 { fill:var(--c1); } .pt.c2 { fill:var(--c2); } .pt.c3 { fill:var(--c3); }
+</style></head><body><main>
+<h1>Part C 실험 결과</h1>
+<p class="meta">Team OOD, Website Fingerprinting / 생성일 2026-12-03<br>
+데이터: monitored 19,000 (95개 사이트) + unmonitored 10,000, 상위 50개 feature, 공식 split (train 23,200 / test 5,800)<br>
+실행 환경: 16 논리 CPU, RAM 31.9 GB, Windows-11-10.0.26300-SP0, Python 3.14.5, scikit-learn 1.9.1, numpy 2.5.5</p>
+<section><h2>용어</h2><dl class="terms">
+<dt>Monitored / Unmonitored</dt><dd>공격자가 감시하는 95개 사이트의 trace / 그 밖의 사이트 trace (라벨 -1)</dd>
+<dt>Closed-world</dt><dd>monitored trace만 있다고 가정, 95개 사이트 중 하나로 분류</dd>
+<dt>Open-world</dt><dd>unmonitored trace도 섞여 있음, 95개 사이트 + unmonitored의 96개 클래스로 분류</dd>
+<dt>TPR</dt><dd>monitored trace 중 정확한 사이트로 맞힌 비율 (다른 사이트로 찍으면 오답)</dd>
+<dt>탐지율</dt><dd>monitored trace 중 어떤 사이트로든 예측된 비율 (사이트가 틀려도 포함)</dd>
+<dt>FPR</dt><dd>unmonitored trace 중 어떤 사이트로든 잘못 예측된 비율</dd>
+<dt>Precision</dt><dd>사이트로 예측한 것(경보) 중 맞은 비율, 정확한 사이트 기준과 탐지 기준 두 종류</dd>
+<dt>기준 (threshold)</dt><dd>확신도 점수가 이 값보다 클 때만 사이트로 판정, 높이면 FPR과 TPR이 같이 감소</dd>
+</dl></section>
+<section><h2>실험 목록</h2>
+<p class="note">폴더마다 report.html (보기용), result.json (설정 + 결과 표), CSV (원본 숫자) / 제목을 누르면 해당 실험 페이지로 이동</p>
+<h3><a href="01_reproduce/report.html">1. 재현, 통합 결과표, 기준선</a></h3><div class="guide"><dl><dt>목적</dt><dd>B팀 결과를 그대로 다시 만들 수 있는지 확인, 비교용 기준선 마련</dd><dt>방법</dt><dd>B팀 저장 모델 불러오기 + 이 PC에서 같은 설정으로 재학습 (5회) + 기준선 3종</dd><dt>보는 법</dt><dd>&#x27;B팀 저장 모델 (공식)&#x27; 행이 발표에 쓸 수치<br>&#x27;B팀과 다른 예측 수&#x27;가 0이면 B팀 예측과 완전 일치<br>기준선 행과 비교하면 모델이 얼마나 나은지 확인 가능</dd><dt>주요 숫자</dt><dd><ul><li>B팀 저장 모델 6개와 B팀 예측의 차이: 합계 0건</li><li>Closed accuracy: k-NN 86.4%, Random Forest 87.8%, SVM 85.7% (무작위 추측 1.05%)</li><li>Open TPR / FPR: k-NN 84.6% / 35.1%, Random Forest 76.1% / 3.0%, SVM 80.7% / 14.3%</li></ul></dd></dl></div><h3><a href="02_curves/report.html">2. ROC / Precision-Recall 곡선 (open-world)</a></h3><div class="guide"><dl><dt>목적</dt><dd>세 모델을 같은 FPR에서 비교 (B팀 결과표는 모델마다 FPR이 달라 직접 비교가 어려움), 수업에서 지정한 ROC / PR 곡선 확보</dd><dt>방법</dt><dd>모델의 확신도 점수에 기준을 두고 그 기준을 움직이며 TPR, FPR, precision 계산</dd><dt>보는 법</dt><dd>곡선이 왼쪽 위에 가까울수록 좋은 모델<br>고리 표시는 B팀 결과표의 지점<br>&#x27;같은 FPR에서의 비교&#x27; 표는 한 줄이 같은 FPR이므로 가로로 비교<br>SVM의 decision 값은 확신도로 쓰기에 거친 점수라 낮은 FPR 구간의 SVM 값은 모델 한계가 아니라 점수 한계일 가능성</dd><dt>주요 숫자</dt><dd><ul><li>ROC AUC (탐지 기준): k-NN 0.937, Random Forest 0.966, SVM 0.910</li><li>FPR 1%에서의 TPR: k-NN 45.0%, Random Forest 64.9%, SVM 13.8%</li><li>FPR 10%에서의 TPR: k-NN 76.4%, Random Forest 83.3%, SVM 76.0%</li></ul></dd></dl></div><h3><a href="03_base_rate/report.html">3. 실제 비율에서의 precision</a></h3><div class="guide"><dl><dt>목적</dt><dd>test에서 나온 precision이 실제 환경에서도 유지되는지 확인 (공지의 &#x27;precision / recall을 실제 utility와 연결&#x27;)</dd><dt>방법</dt><dd>TPR과 FPR은 그대로 두고 monitored 방문 비율만 바꿔 공식으로 precision 재계산</dd><dt>보는 법</dt><dd>그래프 오른쪽으로 갈수록 monitored 방문이 드문 상황<br>표의 각 칸은 그 비율에서 &#x27;경보 중 정확한 사이트 비율&#x27;<br>65.5% 열이 test 그대로의 값</dd><dt>주요 숫자</dt><dd><ul><li>Precision (정확한 사이트), monitored 비율 65.5% → 10% → 1%</li><li>k-NN 74.1% → 20.6% → 2.4%, Random Forest 92.7% → 70.5% → 19.9%, SVM 83.8% → 37.0% → 5.3%</li></ul></dd></dl></div><h3><a href="04_unseen_subpage/report.html">4. 처음 보는 서브페이지</a></h3><div class="guide"><dl><dt>목적</dt><dd>학습하지 않은 페이지에서도 사이트를 맞히는지 확인 (공식 test는 학습한 페이지의 재방문만 측정)</dd><dt>방법</dt><dd>사이트마다 서브페이지 2개를 통째로 빼고 test하는 5-fold, 같은 크기의 일반 5-fold를 대조군으로 사용</dd><dt>보는 법</dt><dd>&#x27;본 서브페이지&#x27;와 &#x27;처음 보는&#x27; 열의 차이가 서브페이지 효과<br>± 뒤 숫자는 fold 간 흔들림<br>대조군 값이 공식 결과와 비슷하면 5-fold 설정이 정상<br>처음 보는 쪽은 fold 간 흔들림이 약 7pp라 모델 간 1~2pp 차이는 해석 대상 아님</dd><dt>주요 숫자</dt><dd><ul><li>Closed accuracy, 본 서브페이지 → 처음 보는 서브페이지: k-NN 86.1% → 55.2%, Random Forest 88.1% → 56.6%, SVM 85.4% → 57.1%</li><li>Open TPR: k-NN 84.1% → 52.1%, Random Forest 76.0% → 43.4%, SVM 80.3% → 49.7%</li><li>Open FPR: k-NN 35.2% → 34.4%, Random Forest 2.4% → 2.3%, SVM 13.8% → 13.2%</li></ul></dd></dl></div><h3><a href="05_error_analysis/report.html">5. 오류 집계</a></h3><div class="guide"><dl><dt>목적</dt><dd>어떤 종류의 오류가 어디서 나는지 집계 (&#x27;왜 이런 결과인가&#x27;를 설명할 재료)</dd><dt>방법</dt><dd>B팀 test 예측과 trace 정보 (길이, 잘림 여부, 서브페이지)를 붙여 유형별, 사이트별, 특성별로 집계</dd><dt>보는 법</dt><dd>오류 유형 표에서 monitored의 실패가 &#x27;다른 사이트로 혼동&#x27;인지 &#x27;unmon으로 놓침&#x27;인지 구분<br>사이트 표에서 closed와 open의 recall 비교<br>특성별 표에서 짧거나 잘린 trace의 비율 확인</dd><dt>주요 숫자</dt><dd><ul><li>Open에서 monitored trace의 실패, 다른 사이트로 혼동 / unmon으로 놓침: k-NN 11.1% / 4.3%, Random Forest 4.4% / 19.6%, SVM 8.1% / 11.2%</li><li>Unmonitored trace 오탐: k-NN 35.1%, Random Forest 3.0%, SVM 14.3%</li></ul></dd></dl></div><h3><a href="06_learning_curve/report.html">6. Learning curve</a></h3><div class="guide"><dl><dt>목적</dt><dd>학습 데이터를 더 모으면 성능이 오르는지, train과 test 점수 차이가 얼마나 되는지 확인</dd><dt>방법</dt><dd>사이트당 학습 trace 수를 10 ~ 160으로 바꿔 학습, test는 고정</dd><dt>보는 법</dt><dd>선이 오른쪽 끝에서도 계속 오르면 데이터 추가 여지 있음<br>train accuracy와 test accuracy의 간격이 일반화 차이</dd><dt>주요 숫자</dt><dd><ul><li>Closed test accuracy, 사이트당 학습 trace 10 → 40 → 160: k-NN 65.1% → 78.6% → 86.4%, Random Forest 67.0% → 81.0% → 88.1%, SVM 59.4% → 76.4% → 85.7%</li><li>사이트당 160일 때 train accuracy: k-NN 100.0%, Random Forest 100.0%, SVM 99.3%</li></ul></dd></dl></div><h3><a href="07_unmon_training/report.html">7. Unmonitored 학습량과 class weight</a></h3><div class="guide"><dl><dt>목적</dt><dd>unmonitored 학습량이 TPR과 FPR의 균형을 어떻게 바꾸는지 확인 (공식 설정은 unmon이 사이트당 trace의 50배)</dd><dt>방법</dt><dd>monitored 학습 데이터는 고정, unmon 학습 trace 수만 0 ~ 8,000으로 변경, class_weight=&#x27;balanced&#x27;도 추가 실행</dd><dt>보는 법</dt><dd>그래프 오른쪽으로 갈수록 unmon 학습량 증가<br>TPR 그래프와 FPR 그래프를 나란히 비교<br>8,000이 공식 설정</dd><dt>주요 숫자</dt><dd><ul><li>FPR, unmon 학습 0 → 160 → 1,000 → 8,000: k-NN 100.0% → 93.7% → 75.1% → 35.1%, Random Forest 100.0% → 95.2% → 46.0% → 2.5%, SVM 100.0% → 82.2% → 46.9% → 14.3%</li><li>TPR, unmon 학습 0 → 160 → 1,000 → 8,000: k-NN 86.4% → 86.3% → 86.0% → 84.6%, Random Forest 87.7% → 88.0% → 87.3% → 75.9%, SVM 85.3% → 85.2% → 84.2% → 80.7%</li></ul></dd></dl></div><h3><a href="08_num_sites/report.html">8. Monitored 사이트 수</a></h3><div class="guide"><dl><dt>목적</dt><dd>감시 대상 사이트가 늘어날 때 난이도가 얼마나 오르는지 확인</dd><dt>방법</dt><dd>95개 중 N개 사이트를 무작위로 골라 학습과 평가 (N마다 5회)</dd><dt>보는 법</dt><dd>Closed는 accuracy로 비교<br>Open은 N에 따라 test 구성이 달라지므로 accuracy 대신 TPR, FPR로 비교<br>95가 공식 설정<br>unmon 학습은 8,000개로 고정이라 N이 작을수록 unmon 비중이 큼, open FPR 변화에는 이 비중 변화가 섞여 있음</dd><dt>주요 숫자</dt><dd><ul><li>Closed accuracy, 사이트 10 → 50 → 95개: k-NN 94.5% → 89.0% → 86.4%, Random Forest 94.3% → 90.3% → 88.1%, SVM 94.8% → 88.2% → 85.7%</li><li>Open TPR, 사이트 10 → 50 → 95개: k-NN 89.8% → 86.1% → 84.6%, Random Forest 73.0% → 74.4% → 76.2%, SVM 85.9% → 81.8% → 80.7%</li></ul></dd></dl></div></section>
+<section><h2>읽기 전에</h2><ul class="caveats">
+<li><b>지표 정의</b> (A, B팀과 동일)<br>TPR = monitored test trace 중 정확한 사이트로 맞힌 비율<br>FPR = unmonitored test trace 중 어떤 사이트로든 예측된 비율<br>Precision (정확한 사이트) = 사이트로 예측한 것 중 정확한 사이트 비율</li>
+<li><b>Precision은 두 종류</b>: 정확한 사이트 기준, 탐지 기준 (monitored이기만 하면 정답) / 표와 그래프마다 어느 쪽인지 표기</li>
+<li><b>공식 test는 개발 중 이미 확인된 적 있음</b>: "완전히 독립적인 평가"가 아니라 "이전에 확인된 공식 benchmark에서의 결과"로 표현</li>
+<li><b>기준을 옮긴 지점 (2, 3번)</b>: test 곡선에서 읽은 설명용 값 (최종 설정으로 선택한 것 아님)</li>
+<li><b>Random Forest는 실행 환경에 따라 약간 차이</b>: 1, 2, 3, 5번은 B팀 저장 모델을 그대로 써서 B팀 표와 일치, 4, 6, 7, 8번은 이 PC에서 새로 학습 (공식 split 재학습 시 accuracy 0.2~0.3pp 차이)</li>
+<li><b>Random Forest는 학습 행 순서만 바뀌어도 흔들림</b>: 같은 학습 데이터(unmon 8,000개)인데 7번은 open TPR 75.9% / FPR 2.5%, 8번(N=95)은 76.2% / 2.7%, B팀 공식 수치는 76.1% / 3.05% / RF의 0.5pp 안팎 차이는 해석 대상 아님</li>
+<li><b>사이트는 95개</b> (open은 96 클래스), 조교 공지의 100개 / 101 클래스와 다름</li>
+<li><b>앞 40패킷을 제거한 feature</b>: 제거 후에도 monitored와 unmonitored의 수집 방식 차이가 일부 남아 있을 수 있어 open-world 수치는 낙관적일 가능성</li>
+<li>그래프는 결과를 훑어보기 위한 용도 (발표용 그림 아님)</li>
+</ul></section>
+</main></body></html>
