@@ -1,0 +1,367 @@
+{
+ "experiment": "01_reproduce",
+ "settings": {
+  "seed": 42,
+  "repeats": 5,
+  "models": {
+   "closed": {
+    "kNN": {
+     "metric": "manhattan",
+     "n_neighbors": 1,
+     "weights": "uniform"
+    },
+    "RandomForest": {
+     "max_features": "sqrt",
+     "min_samples_leaf": 1,
+     "n_estimators": 200
+    },
+    "SVM": {
+     "C": 100,
+     "gamma": "scale"
+    }
+   },
+   "open": {
+    "kNN": {
+     "metric": "manhattan",
+     "n_neighbors": 1,
+     "weights": "uniform"
+    },
+    "RandomForest": {
+     "max_features": 0.1,
+     "min_samples_leaf": 1,
+     "n_estimators": 200
+    },
+    "SVM": {
+     "C": 100,
+     "gamma": 0.1
+    }
+   }
+  }
+ },
+ "elapsed_s": 248.5,
+ "tables": {
+  "results.csv": [
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "uniform random guess (expected)",
+    "source": "baseline",
+    "accuracy": 0.010526315789473684
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "always majority class",
+    "source": "baseline",
+    "accuracy": 0.010526315789473684,
+    "macro_f1": 0.00021929824561403506,
+    "macro_precision": 0.00011080332409972299,
+    "macro_recall": 0.010526315789473684
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "random guess with training class ratios",
+    "source": "baseline",
+    "accuracy": 0.010263157894736842,
+    "macro_f1": 0.01023133268931587,
+    "macro_precision": 0.010338057166076126,
+    "macro_recall": 0.010263157894736844
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "kNN",
+    "source": "partB_saved_model",
+    "accuracy": 0.8636842105263158,
+    "macro_f1": 0.8635588979703028,
+    "macro_precision": 0.8670099627277239,
+    "macro_recall": 0.8636842105263157,
+    "rows_different_from_partB": 0
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "kNN",
+    "source": "retrained_on_this_machine",
+    "accuracy": 0.8636842105263158,
+    "macro_f1": 0.8635588979703028,
+    "macro_precision": 0.8670099627277239,
+    "macro_recall": 0.8636842105263157,
+    "rows_different_from_partB": 0
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "RandomForest",
+    "source": "partB_saved_model",
+    "accuracy": 0.8776315789473684,
+    "macro_f1": 0.8768353336095978,
+    "macro_precision": 0.8805023512775751,
+    "macro_recall": 0.8776315789473683,
+    "rows_different_from_partB": 0
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "RandomForest",
+    "source": "retrained_on_this_machine",
+    "accuracy": 0.8805263157894737,
+    "macro_f1": 0.8797042643177014,
+    "macro_precision": 0.8832792347389662,
+    "macro_recall": 0.8805263157894739,
+    "rows_different_from_partB": 109
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "SVM",
+    "source": "partB_saved_model",
+    "accuracy": 0.8568421052631578,
+    "macro_f1": 0.8564920336920734,
+    "macro_precision": 0.8602646644315898,
+    "macro_recall": 0.8568421052631578,
+    "rows_different_from_partB": 0
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "SVM",
+    "source": "retrained_on_this_machine",
+    "accuracy": 0.8568421052631578,
+    "macro_f1": 0.8564920336920734,
+    "macro_precision": 0.8602646644315898,
+    "macro_recall": 0.8568421052631578,
+    "rows_different_from_partB": 0
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "uniform random guess (expected)",
+    "source": "baseline",
+    "accuracy": 0.010416666666666666
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "always majority class (unmonitored)",
+    "source": "baseline",
+    "accuracy": 0.3448275862068966,
+    "macro_f1": 0.005341880341880341,
+    "TPR": 0.0,
+    "FPR": 0.0,
+    "precision": 0.0,
+    "detection_rate": 0.0,
+    "precision_detect": 0.0
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "random guess with training class ratios",
+    "source": "baseline",
+    "accuracy": 0.12310344827586207,
+    "macro_f1": 0.010571791016163143,
+    "TPR": 0.007368421052631579,
+    "FPR": 0.657,
+    "precision": 0.007339449541284404,
+    "detection_rate": 0.658157894736842,
+    "precision_detect": 0.6555701179554391
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "kNN",
+    "source": "partB_saved_model",
+    "accuracy": 0.7781034482758621,
+    "macro_f1": 0.791145301500085,
+    "rows_different_from_partB": 0,
+    "TPR": 0.8460526315789474,
+    "FPR": 0.351,
+    "precision": 0.7411249423697557,
+    "detection_rate": 0.9568421052631579,
+    "precision_detect": 0.8381742738589212
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "kNN",
+    "source": "retrained_on_this_machine",
+    "accuracy": 0.7781034482758621,
+    "macro_f1": 0.791145301500085,
+    "rows_different_from_partB": 0,
+    "TPR": 0.8460526315789474,
+    "FPR": 0.351,
+    "precision": 0.7411249423697557,
+    "detection_rate": 0.9568421052631579,
+    "precision_detect": 0.8381742738589212
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "RandomForest",
+    "source": "partB_saved_model",
+    "accuracy": 0.8325862068965517,
+    "macro_f1": 0.8294592033529667,
+    "rows_different_from_partB": 0,
+    "TPR": 0.7605263157894737,
+    "FPR": 0.0305,
+    "precision": 0.9271735643246711,
+    "detection_rate": 0.8042105263157895,
+    "precision_detect": 0.9804299005453962
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "RandomForest",
+    "source": "retrained_on_this_machine",
+    "accuracy": 0.8346551724137931,
+    "macro_f1": 0.8304244206774479,
+    "rows_different_from_partB": 164,
+    "TPR": 0.7618421052631579,
+    "FPR": 0.027,
+    "precision": 0.928182109650529,
+    "detection_rate": 0.8065789473684211,
+    "precision_detect": 0.9826867585764668
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "SVM",
+    "source": "partB_saved_model",
+    "accuracy": 0.8241379310344827,
+    "macro_f1": 0.8209715517471561,
+    "rows_different_from_partB": 0,
+    "TPR": 0.8071052631578948,
+    "FPR": 0.1435,
+    "precision": 0.8375204806116876,
+    "detection_rate": 0.8881578947368421,
+    "precision_detect": 0.9216275259421082
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "SVM",
+    "source": "retrained_on_this_machine",
+    "accuracy": 0.8241379310344827,
+    "macro_f1": 0.8209715517471561,
+    "rows_different_from_partB": 0,
+    "TPR": 0.8071052631578948,
+    "FPR": 0.1435,
+    "precision": 0.8375204806116876,
+    "detection_rate": 0.8881578947368421,
+    "precision_detect": 0.9216275259421082
+   }
+  ],
+  "timing.csv": [
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "kNN",
+    "repeats": 5,
+    "fit_s_median": 0.008083799999894836,
+    "fit_s_min": 0.007330300000376155,
+    "fit_s_max": 0.010606700000153069,
+    "predict_s_median": 0.26786859999992885,
+    "predict_s_min": 0.2599862999995821,
+    "predict_s_max": 0.2784025000000838,
+    "predict_ms_per_trace": 0.07049173684208654,
+    "model_file_MB": 2.542417
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "RandomForest",
+    "repeats": 5,
+    "fit_s_median": 3.798547299999882,
+    "fit_s_min": 3.7466273,
+    "fit_s_max": 3.8109190000000126,
+    "predict_s_median": 0.10253220000004148,
+    "predict_s_min": 0.10184570000001258,
+    "predict_s_max": 0.10291970000025685,
+    "predict_ms_per_trace": 0.026982157894747758,
+    "model_file_MB": 43.245776
+   },
+   {
+    "scenario": "closed_world",
+    "n_train": 15200,
+    "n_test": 3800,
+    "model": "SVM",
+    "repeats": 5,
+    "fit_s_median": 3.221913300000324,
+    "fit_s_min": 3.2196327999999994,
+    "fit_s_max": 3.2258888000001207,
+    "predict_s_median": 5.140542000000096,
+    "predict_s_min": 5.136904999999842,
+    "predict_s_max": 5.145626900000025,
+    "predict_ms_per_trace": 1.352774210526341,
+    "model_file_MB": 5.971276
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "kNN",
+    "repeats": 5,
+    "fit_s_median": 0.011570200000278419,
+    "fit_s_min": 0.011141200000110985,
+    "fit_s_max": 0.01754529999971055,
+    "predict_s_median": 0.6700347000000875,
+    "predict_s_min": 0.6377982999997585,
+    "predict_s_max": 0.7872102999999697,
+    "predict_ms_per_trace": 0.11552322413794612,
+    "model_file_MB": 3.928558
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "RandomForest",
+    "repeats": 5,
+    "fit_s_median": 4.6926149999999325,
+    "fit_s_min": 4.619609500000024,
+    "fit_s_max": 4.813684199999898,
+    "predict_s_median": 0.1649744000001192,
+    "predict_s_min": 0.16343670000014754,
+    "predict_s_max": 0.17636899999979505,
+    "predict_ms_per_trace": 0.02844386206898607,
+    "model_file_MB": 68.664734
+   },
+   {
+    "scenario": "open_world_multi",
+    "n_train": 23200,
+    "n_test": 5800,
+    "model": "SVM",
+    "repeats": 5,
+    "fit_s_median": 13.44791339999938,
+    "fit_s_min": 12.488025599999673,
+    "fit_s_max": 13.705764900000759,
+    "predict_s_median": 13.236637799999698,
+    "predict_s_min": 12.925820699999349,
+    "predict_s_max": 14.28344560000005,
+    "predict_ms_per_trace": 2.282178931034431,
+    "model_file_MB": 11.744902
+   }
+  ]
+ },
+ "csv_only_tables_n_rows": {}
+}

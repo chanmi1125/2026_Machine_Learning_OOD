@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4. 처음 보는 서브페이지</title>
+<style>
+:root { color-scheme: light; --bg:#fafafa; --surface:#ffffff; --text:#191919; --text2:#666666; --line:#e4e4e4;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg:#111111; --surface:#191919; --text:#efefef;
+  --text2:#9c9c9c; --line:#333333; --c1:#338ced; --c2:#e76624; --c3:#00a888; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 "Segoe UI","Malgun Gothic",system-ui,sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:24px 20px 80px; }
+h1 { font-size:22px; margin:0 0 4px; } h2 { font-size:18px; margin:0 0 8px; } h3 { font-size:14px; margin:24px 0 8px; }
+p { margin:0 0 12px; } .meta, .note { color:var(--text2); font-size:12.5px; }
+nav { padding:0 0 12px; } a { color:var(--c1); }
+nav a { display:inline-block; margin-right:6px; padding:2px 10px; border:1px solid var(--line); border-radius:12px; color:var(--text); text-decoration:none; }
+nav a.cur { border-color:var(--text); font-weight:600; }
+section { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:20px; margin-bottom:20px; }
+.caveats li { margin-bottom:6px; }
+.guide { background:var(--bg); border-left:3px solid var(--text2); border-radius:4px; padding:10px 14px; margin:8px 0 16px; }
+dl { display:grid; grid-template-columns:max-content 1fr; gap:4px 14px; margin:0; }
+dt { color:var(--text2); font-weight:600; white-space:nowrap; } dd { margin:0; } dd ul { margin:0; padding-left:18px; }
+section > h3 a { font-size:15px; }
+.tw { overflow-x:auto; } table { border-collapse:collapse; font-size:12.5px; white-space:nowrap; }
+th, td { padding:4px 10px; border-bottom:1px solid var(--line); text-align:left; }
+th { color:var(--text2); font-weight:600; }
+td.n { text-align:right; font-variant-numeric:tabular-nums; } tbody tr:hover { background:var(--bg); }
+.grid2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:16px; margin-bottom:12px; }
+figure { margin:0; } figcaption { font-weight:600; font-size:13px; }
+.legend { font-size:12px; color:var(--text2); margin:2px 0; } .legend span { margin-right:14px; }
+.sw { display:inline-block; width:14px; height:3px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+.sw.c1 { background:var(--c1); } .sw.c2 { background:var(--c2); } .sw.c3 { background:var(--c3); }
+svg { width:100%; height:auto; display:block; }
+.grid { stroke:var(--line); stroke-width:1; } .axis { stroke:var(--text2); stroke-width:1; }
+.tick { fill:var(--text2); font-size:11px; } .lab { fill:var(--text2); font-size:11.5px; } .end { fill:var(--text); font-size:11.5px; }
+.ln { fill:none; stroke-width:2; stroke-linejoin:round; } .pt { stroke:var(--surface); stroke-width:2; }
+.own { fill:var(--surface); stroke-width:3; }
+.ln.c1, .own.c1 { stroke:var(--c1); } .ln.c2, .own.c2 { stroke:var(--c2); } .ln.c3, .own.c3 { stroke:var(--c3); }
+.pt.c1 { fill:var(--c1); } .pt.c2 { fill:var(--c2); } .pt.c3 { fill:var(--c3); }
+</style></head><body><main>
+<nav><a href="../index.html">목록 / 읽기 전에</a><a href="../01_reproduce/report.html">1</a><a href="../02_curves/report.html">2</a><a href="../03_base_rate/report.html">3</a><a href="../04_unseen_subpage/report.html" class=cur>4</a><a href="../05_error_analysis/report.html">5</a><a href="../06_learning_curve/report.html">6</a><a href="../07_unmon_training/report.html">7</a><a href="../08_num_sites/report.html">8</a></nav><section><h2>4. 처음 보는 서브페이지</h2><div class="guide"><dl><dt>목적</dt><dd>학습하지 않은 페이지에서도 사이트를 맞히는지 확인 (공식 test는 학습한 페이지의 재방문만 측정)</dd><dt>방법</dt><dd>사이트마다 서브페이지 2개를 통째로 빼고 test하는 5-fold, 같은 크기의 일반 5-fold를 대조군으로 사용</dd><dt>보는 법</dt><dd>&#x27;본 서브페이지&#x27;와 &#x27;처음 보는&#x27; 열의 차이가 서브페이지 효과<br>± 뒤 숫자는 fold 간 흔들림<br>대조군 값이 공식 결과와 비슷하면 5-fold 설정이 정상<br>처음 보는 쪽은 fold 간 흔들림이 약 7pp라 모델 간 1~2pp 차이는 해석 대상 아님</dd><dt>주요 숫자</dt><dd><ul><li>Closed accuracy, 본 서브페이지 → 처음 보는 서브페이지: k-NN 86.1% → 55.2%, Random Forest 88.1% → 56.6%, SVM 85.4% → 57.1%</li><li>Open TPR: k-NN 84.1% → 52.1%, Random Forest 76.0% → 43.4%, SVM 80.3% → 49.7%</li><li>Open FPR: k-NN 35.2% → 34.4%, Random Forest 2.4% → 2.3%, SVM 13.8% → 13.2%</li></ul></dd></dl></div><p>공식 test는 학습한 서브페이지의 재방문<br>사이트마다 서브페이지 10개 중 2개를 통째로 빼고 test (5-fold)<br>대조군은 같은 크기의 5-fold에서 서브페이지를 train과 test에 섞은 것<br>값은 5개 fold의 평균 ± 표준편차 (%)</p><div class="tw"><table><thead><tr><th>시나리오</th><th>모델</th><th>Acc: 본 서브페이지</th><th>Acc: 처음 보는</th><th>차이 (pp)</th><th>TPR: 본</th><th>TPR: 처음 보는</th><th>차이 (pp)</th><th>FPR: 본</th><th>FPR: 처음 보는</th><th>차이 (pp)</th></tr></thead><tbody><tr><td>Closed</td><td>k-NN</td><td class="n">86.1 ± 0.3</td><td class="n">55.2 ± 6.8</td><td class="n">-30.9</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr><tr><td>Closed</td><td>Random Forest</td><td class="n">88.1 ± 0.2</td><td class="n">56.6 ± 6.7</td><td class="n">-31.5</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr><tr><td>Closed</td><td>SVM</td><td class="n">85.4 ± 0.2</td><td class="n">57.1 ± 7.0</td><td class="n">-28.3</td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td></tr><tr><td>Open</td><td>k-NN</td><td class="n">77.4 ± 0.5</td><td class="n">56.7 ± 4.6</td><td class="n">-20.7</td><td class="n">84.1 ± 0.2</td><td class="n">52.1 ± 6.9</td><td class="n">-32.0</td><td class="n">35.2 ± 1.7</td><td class="n">34.4 ± 1.6</td><td class="n">-0.8</td></tr><tr><td>Open</td><td>Random Forest</td><td class="n">83.5 ± 0.2</td><td class="n">62.1 ± 4.4</td><td class="n">-21.3</td><td class="n">76.0 ± 0.2</td><td class="n">43.4 ± 6.7</td><td class="n">-32.6</td><td class="n">2.4 ± 0.3</td><td class="n">2.3 ± 0.4</td><td class="n">-0.1</td></tr><tr><td>Open</td><td>SVM</td><td class="n">82.3 ± 0.4</td><td class="n">62.5 ± 4.5</td><td class="n">-19.8</td><td class="n">80.3 ± 0.4</td><td class="n">49.7 ± 6.8</td><td class="n">-30.5</td><td class="n">13.8 ± 0.9</td><td class="n">13.2 ± 0.5</td><td class="n">-0.6</td></tr></tbody></table></div><p class="note">monitored trace 19,000개 전체를 5-fold로 사용<br>하이퍼파라미터와 상위 50개 feature는 전체 서브페이지를 보고 정해진 값 그대로<br>사이트별 하락폭은 per_site.csv 참고</p><p class="note">이 폴더의 원본 파일: folds.csv, per_site.csv, result.json, summary.csv</p></section>
+</main></body></html>

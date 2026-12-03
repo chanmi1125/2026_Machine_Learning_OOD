@@ -1,0 +1,430 @@
+{
+ "experiment": "02_curves",
+ "settings": {
+  "models": "partB saved models",
+  "fpr_targets": [
+   0.001,
+   0.005,
+   0.01,
+   0.02,
+   0.0305,
+   0.05,
+   0.1,
+   0.1435,
+   0.2,
+   0.351
+  ],
+  "rule": "predict best site if score > t, else unmonitored"
+ },
+ "elapsed_s": 35.3,
+ "tables": {
+  "fixed_fpr.csv": [
+   {
+    "model": "kNN",
+    "target_FPR": 0.001,
+    "score_at_least": 7.303112864494324,
+    "detection_rate": 0.13789473684210526,
+    "TPR_exact_site": 0.12236842105263158,
+    "FPR": 0.001,
+    "precision_exact_site": 0.8840304182509505,
+    "precision_detect": 0.9961977186311787,
+    "n_alarms": 526.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.005,
+    "score_at_least": 5.082419395446777,
+    "detection_rate": 0.33421052631578946,
+    "TPR_exact_site": 0.31105263157894736,
+    "FPR": 0.005,
+    "precision_exact_site": 0.9234375,
+    "precision_detect": 0.9921875,
+    "n_alarms": 1280.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.01,
+    "score_at_least": 4.100452899932861,
+    "detection_rate": 0.4805263157894737,
+    "TPR_exact_site": 0.44973684210526316,
+    "FPR": 0.01,
+    "precision_exact_site": 0.9257854821235103,
+    "precision_detect": 0.9891657638136512,
+    "n_alarms": 1846.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.02,
+    "score_at_least": 3.360201597213745,
+    "detection_rate": 0.5913157894736842,
+    "TPR_exact_site": 0.5539473684210526,
+    "FPR": 0.02,
+    "precision_exact_site": 0.9204197638828159,
+    "precision_detect": 0.9825098382160035,
+    "n_alarms": 2287.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.0305,
+    "score_at_least": 2.821721315383911,
+    "detection_rate": 0.6747368421052632,
+    "TPR_exact_site": 0.6276315789473684,
+    "FPR": 0.0305,
+    "precision_exact_site": 0.9085714285714286,
+    "precision_detect": 0.9767619047619047,
+    "n_alarms": 2625.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.05,
+    "score_at_least": 2.333935260772705,
+    "detection_rate": 0.7486842105263158,
+    "TPR_exact_site": 0.6923684210526316,
+    "FPR": 0.05,
+    "precision_exact_site": 0.8933786078098472,
+    "precision_detect": 0.966044142614601,
+    "n_alarms": 2945.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.1,
+    "score_at_least": 1.6416566371917725,
+    "detection_rate": 0.8347368421052631,
+    "TPR_exact_site": 0.7639473684210526,
+    "FPR": 0.1,
+    "precision_exact_site": 0.8609134045077106,
+    "precision_detect": 0.9406880189798339,
+    "n_alarms": 3372.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.1435,
+    "score_at_least": 1.2257468700408936,
+    "detection_rate": 0.8760526315789474,
+    "TPR_exact_site": 0.795,
+    "FPR": 0.1435,
+    "precision_exact_site": 0.8354535398230089,
+    "precision_detect": 0.9206305309734514,
+    "n_alarms": 3616.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.2,
+    "score_at_least": 0.8567347526550293,
+    "detection_rate": 0.9068421052631579,
+    "TPR_exact_site": 0.8147368421052632,
+    "FPR": 0.2,
+    "precision_exact_site": 0.8049921996879875,
+    "precision_detect": 0.8959958398335933,
+    "n_alarms": 3846.0
+   },
+   {
+    "model": "kNN",
+    "target_FPR": 0.351,
+    "score_at_least": 0.0011529922485351562,
+    "detection_rate": 0.9568421052631579,
+    "TPR_exact_site": 0.8460526315789474,
+    "FPR": 0.351,
+    "precision_exact_site": 0.7411249423697557,
+    "precision_detect": 0.8381742738589212,
+    "n_alarms": 4338.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.001,
+    "score_at_least": 0.6649999999999999,
+    "detection_rate": 0.30394736842105263,
+    "TPR_exact_site": 0.3034210526315789,
+    "FPR": 0.001,
+    "precision_exact_site": 0.996542783059637,
+    "precision_detect": 0.9982713915298185,
+    "n_alarms": 1157.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.005,
+    "score_at_least": 0.34,
+    "detection_rate": 0.5539473684210526,
+    "TPR_exact_site": 0.5497368421052632,
+    "FPR": 0.005,
+    "precision_exact_site": 0.9877068557919622,
+    "precision_detect": 0.9952718676122931,
+    "n_alarms": 2115.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.01,
+    "score_at_least": 0.19000000000000006,
+    "detection_rate": 0.6613157894736842,
+    "TPR_exact_site": 0.6489473684210526,
+    "FPR": 0.01,
+    "precision_exact_site": 0.9735491512041058,
+    "precision_detect": 0.9921042242400315,
+    "n_alarms": 2533.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.02,
+    "score_at_least": 0.06000000000000001,
+    "detection_rate": 0.7597368421052632,
+    "TPR_exact_site": 0.7294736842105263,
+    "FPR": 0.02,
+    "precision_exact_site": 0.9470447557225828,
+    "precision_detect": 0.9863341305090536,
+    "n_alarms": 2927.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.0305,
+    "score_at_least": 0.0,
+    "detection_rate": 0.8086842105263158,
+    "TPR_exact_site": 0.7626315789473684,
+    "FPR": 0.0305,
+    "precision_exact_site": 0.9246968730057434,
+    "precision_detect": 0.9805360561582642,
+    "n_alarms": 3134.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.05,
+    "score_at_least": -0.08499999999999999,
+    "detection_rate": 0.8618421052631579,
+    "TPR_exact_site": 0.7981578947368421,
+    "FPR": 0.05,
+    "precision_exact_site": 0.8986666666666666,
+    "precision_detect": 0.9703703703703703,
+    "n_alarms": 3375.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.1,
+    "score_at_least": -0.185,
+    "detection_rate": 0.9118421052631579,
+    "TPR_exact_site": 0.8328947368421052,
+    "FPR": 0.1,
+    "precision_exact_site": 0.8635743519781719,
+    "precision_detect": 0.9454297407912687,
+    "n_alarms": 3665.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.1435,
+    "score_at_least": -0.23499999999999993,
+    "detection_rate": 0.9292105263157895,
+    "TPR_exact_site": 0.8423684210526315,
+    "FPR": 0.141,
+    "precision_exact_site": 0.8394964594807238,
+    "precision_detect": 0.9260424862313139,
+    "n_alarms": 3813.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.2,
+    "score_at_least": -0.30499999999999994,
+    "detection_rate": 0.9536842105263158,
+    "TPR_exact_site": 0.8573684210526316,
+    "FPR": 0.199,
+    "precision_exact_site": 0.810044753853804,
+    "precision_detect": 0.9010442565887619,
+    "n_alarms": 4022.0
+   },
+   {
+    "model": "RandomForest",
+    "target_FPR": 0.351,
+    "score_at_least": -0.42999999999999994,
+    "detection_rate": 0.9773684210526316,
+    "TPR_exact_site": 0.8707894736842106,
+    "FPR": 0.35,
+    "precision_exact_site": 0.749660172179429,
+    "precision_detect": 0.841413683733575,
+    "n_alarms": 4414.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.001,
+    "score_at_least": 5.998278437316941,
+    "detection_rate": 0.028157894736842104,
+    "TPR_exact_site": 0.014736842105263158,
+    "FPR": 0.001,
+    "precision_exact_site": 0.5137614678899083,
+    "precision_detect": 0.981651376146789,
+    "n_alarms": 109.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.005,
+    "score_at_least": 3.9978472028556524,
+    "detection_rate": 0.09710526315789474,
+    "TPR_exact_site": 0.07157894736842105,
+    "FPR": 0.005,
+    "precision_exact_site": 0.7176781002638523,
+    "precision_detect": 0.9736147757255936,
+    "n_alarms": 379.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.01,
+    "score_at_least": 2.998303658632537,
+    "detection_rate": 0.17026315789473684,
+    "TPR_exact_site": 0.13842105263157894,
+    "FPR": 0.01,
+    "precision_exact_site": 0.7886056971514243,
+    "precision_detect": 0.9700149925037481,
+    "n_alarms": 667.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.02,
+    "score_at_least": 1.9981639145270265,
+    "detection_rate": 0.34421052631578947,
+    "TPR_exact_site": 0.2976315789473684,
+    "FPR": 0.02,
+    "precision_exact_site": 0.8390207715133531,
+    "precision_detect": 0.9703264094955489,
+    "n_alarms": 1348.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.0305,
+    "score_at_least": 0.9991506959861454,
+    "detection_rate": 0.39473684210526316,
+    "TPR_exact_site": 0.3373684210526316,
+    "FPR": 0.0305,
+    "precision_exact_site": 0.8212684176809737,
+    "precision_detect": 0.9609224855861627,
+    "n_alarms": 1561.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.05,
+    "score_at_least": 0.9985322537492323,
+    "detection_rate": 0.5960526315789474,
+    "TPR_exact_site": 0.5355263157894737,
+    "FPR": 0.05,
+    "precision_exact_site": 0.8604651162790697,
+    "precision_detect": 0.9577167019027484,
+    "n_alarms": 2365.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.1,
+    "score_at_least": 0.9979186193252758,
+    "detection_rate": 0.8313157894736842,
+    "TPR_exact_site": 0.7602631578947369,
+    "FPR": 0.1,
+    "precision_exact_site": 0.8600774039892826,
+    "precision_detect": 0.9404584697826734,
+    "n_alarms": 3359.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.1435,
+    "score_at_least": 0.9955881894631062,
+    "detection_rate": 0.8881578947368421,
+    "TPR_exact_site": 0.8071052631578948,
+    "FPR": 0.1435,
+    "precision_exact_site": 0.8375204806116876,
+    "precision_detect": 0.9216275259421082,
+    "n_alarms": 3662.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.2,
+    "score_at_least": -1.0014126680967053,
+    "detection_rate": 0.9134210526315789,
+    "TPR_exact_site": 0.8181578947368421,
+    "FPR": 0.2,
+    "precision_exact_site": 0.8031516404029967,
+    "precision_detect": 0.8966675277706019,
+    "n_alarms": 3871.0
+   },
+   {
+    "model": "SVM",
+    "target_FPR": 0.351,
+    "score_at_least": -1.0020811086448305,
+    "detection_rate": 0.9315789473684211,
+    "TPR_exact_site": 0.8281578947368421,
+    "FPR": 0.351,
+    "precision_exact_site": 0.7418670438472419,
+    "precision_detect": 0.8345120226308345,
+    "n_alarms": 4242.0
+   }
+  ],
+  "summary.csv": [
+   {
+    "model": "kNN",
+    "detection_roc_auc": 0.9370690789473684,
+    "detection_average_precision": 0.9653311883319077,
+    "test_monitored_share": 0.6551724137931034,
+    "rows_agree_with_partB_at_threshold_0": 5800,
+    "n_test": 5800,
+    "max_exact_site_TPR_when_everything_is_an_alarm": 0.8623684210526316
+   },
+   {
+    "model": "RandomForest",
+    "detection_roc_auc": 0.9661497368421053,
+    "detection_average_precision": 0.9824161985284705,
+    "test_monitored_share": 0.6551724137931034,
+    "rows_agree_with_partB_at_threshold_0": 5800,
+    "n_test": 5800,
+    "max_exact_site_TPR_when_everything_is_an_alarm": 0.88
+   },
+   {
+    "model": "SVM",
+    "detection_roc_auc": 0.9102122368421053,
+    "detection_average_precision": 0.9436686792995053,
+    "test_monitored_share": 0.6551724137931034,
+    "rows_agree_with_partB_at_threshold_0": 5777,
+    "n_test": 5800,
+    "max_exact_site_TPR_when_everything_is_an_alarm": 0.8505263157894737
+   }
+  ],
+  "topk.csv": [
+   {
+    "scenario": "closed",
+    "model": "RandomForest",
+    "n_monitored_test": 3800,
+    "top1": 0.8776315789473684,
+    "top2": 0.9173684210526316,
+    "top3": 0.9331578947368421,
+    "top5": 0.9476315789473684,
+    "top10": 0.9631578947368421
+   },
+   {
+    "scenario": "open",
+    "model": "RandomForest",
+    "n_monitored_test": 3800,
+    "top1": 0.7605263157894737,
+    "top2": 0.89,
+    "top3": 0.9163157894736842,
+    "top5": 0.9363157894736842,
+    "top10": 0.9581578947368421
+   },
+   {
+    "scenario": "closed",
+    "model": "SVM",
+    "n_monitored_test": 3800,
+    "top1": 0.8586842105263158,
+    "top2": 0.8997368421052632,
+    "top3": 0.9176315789473685,
+    "top5": 0.9373684210526316,
+    "top10": 0.9571052631578948
+   },
+   {
+    "scenario": "open",
+    "model": "SVM",
+    "n_monitored_test": 3800,
+    "top1": 0.8071052631578948,
+    "top2": 0.8694736842105263,
+    "top3": 0.8926315789473684,
+    "top5": 0.9192105263157895,
+    "top10": 0.9428947368421052
+   }
+  ]
+ },
+ "csv_only_tables_n_rows": {
+  "curve_points.csv": 12507,
+  "trace_table_closed.csv": 3800,
+  "trace_table_open.csv": 5800
+ }
+}
