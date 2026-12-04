@@ -28,7 +28,13 @@ partC/
     06_learning_curve.py    training visits per site
     07_unmon_training.py    number of unmonitored training traces, class_weight
     08_num_sites.py         number of monitored sites
+    09_compute_cost.py      fit / predict time (all cores vs one core), latency, model size, scaling
     make_report.py          builds report.html per experiment and outputs/index.html
+  RESULTS.md                analysis of the project results, with all figures
+  RESULTS_ko.md             Korean version of RESULTS.md (same content)
+  notebooks/
+    visualization.ipynb     presentation figures (PNG) from all outputs, no training
+  figures/                  fig01 ... fig12 PNG, written by notebooks/visualization.ipynb
   outputs/
     index.html
     01_reproduce/ ... 08_num_sites/    CSV tables, result.json, report.html
@@ -68,6 +74,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe partC\src\07_unmon_training.py
 .\.venv\Scripts\python.exe partC\src\08_num_sites.py
 .\.venv\Scripts\python.exe partC\src\make_report.py
+.\.venv\Scripts\python.exe partC\src\09_compute_cost.py
 ```
 
 03 reads the output of 02, and `make_report.py` reads all outputs. The other scripts
@@ -115,6 +122,10 @@ The exact environment is saved in `outputs/01_reproduce/environment.json`.
 | `06_learning_curve` | `runs.csv`, `summary.csv` | 1, 2, 4, 8, 16 training visits per subpage (3 draws) |
 | `07_unmon_training` | `runs.csv`, `summary.csv` | 0 to 8,000 unmonitored training traces (3 draws), `class_weight='balanced'` |
 | `08_num_sites` | `runs.csv`, `summary.csv` | 10, 25, 50, 75, 95 monitored sites (5 draws) |
+| `09_compute_cost` | `inference.csv`, `training.csv`, `scaling.csv`, `environment.json` | cost on Apple M5: all cores vs one core, single-trace latency, model complexity, 1/8 to full training size |
+
+`09_compute_cost` takes about 10 minutes on an Apple M5. `notebooks/visualization.ipynb` reads
+all outputs and writes `partC/figures/` (run all cells, a few seconds); [RESULTS.md](RESULTS.md) explains every figure.
 
 Every folder also has `result.json` and `report.html`.
 
