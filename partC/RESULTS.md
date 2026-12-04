@@ -39,9 +39,10 @@ perfectly, but the pattern is an artefact of how the dataset was collected, not 
 property of the websites. Removing only these 14 packets is not enough: the
 direction difference between the two groups persists up to about packet 35. To
 find where the leakage ends, the first *k* packets were removed for a range of *k*
-and a Random Forest was trained on all 758 features each time:
+and a Random Forest was trained on all 758 features each time. The skip sweep
+reports performance on Part A's test split.
 
-| First packets removed | Closed acc | Open TPR | Open FPR | Mon/unmon AUC |
+| First packets removed | Closed test acc | Open TPR | Open FPR | Mon/unmon AUC |
 |---:|---:|---:|---:|---:|
 | 0 | 92.4% | 92.6% | 0.0% | 1.000 |
 | 14 | 92.1% | 83.6% | 0.6% | 0.985 |
@@ -83,17 +84,20 @@ Three models were compared, each representing a different learning principle:
 | Model | Principle | Selected setting |
 |---|---|---|
 | k-NN | label of the nearest training trace (instance-based) | k=1, Manhattan distance |
-| Random Forest | majority vote of 200 decision trees (ensemble) | `max_features`: sqrt (closed), 0.1 (open) |
+| Random Forest | highest average class probability across 200 decision trees (ensemble) | `max_features`: sqrt (closed), 0.1 (open) |
 | SVM (RBF) | maximum-margin boundary in a kernel space | C=100; gamma: scale (closed), 0.1 (open) |
 
 Hyperparameters were chosen by 3-fold cross-validation inside the training split.
 The selection metric was accuracy for the closed world and macro-F1 for the open
-world. The same cross-validation compared the top-50 set with the 258-feature set
-(all groups except the raw direction sequence):
+world. The top-50 and 258-feature sets (the latter excludes the raw direction
+sequence) were tuned separately on the same folds. The top-50 list was fixed in
+Part A, and some rows used to rank features also appeared in the CV validation
+folds, so the comparison is subject to feature-selection bias.
 
 - Top 50 was better for every model. Closed-world accuracy improved by 6.3
   points (k-NN), 1.5 (RF) and 9.4 (SVM). Open-world macro-F1 improved from
   57.5% to 63.4% (k-NN), from 49.6% to 61.9% (RF) and from 49.3% to 64.2% (SVM).
+  Open-world FPR also increased for all three models.
 - The gain is largest for the two distance-based models. k-NN and SVM weight every
   feature equally in their distance, so many weak features blur the distances. RF
   picks useful features at each split by itself.
@@ -181,7 +185,10 @@ The test split is 65.5% monitored traffic. At monitored share π, exact-site pre
 - This is the base-rate fallacy in WF. A 3% FPR sounds small, but when
   monitored visits are 1% of traffic, 4 of 5 RF alarms are wrong. For k-NN, almost
   every alarm is wrong.
-- At a 1% base rate, RF’s 0.1% FPR point yields an estimated 75.3% exact-site precision and 30.3% exact-site TPR, based on two false alarms among 2,000 unmonitored test traces.
+- At a 1% base rate, RF's strict operating point (test FPR 0.1%) gives an estimated
+  exact-site precision of 75.3% and an exact-site TPR of 30.3%. The precision
+  estimate is uncertain because the FPR is based on just two false alarms among
+  2,000 unmonitored test traces.
 - An attacker who cannot afford to miss a visit (for example, to shortlist users
   for closer inspection) would accept more false alarms and choose a high-TPR
   operating point. The right model and threshold depend on this cost ratio. This
@@ -191,17 +198,16 @@ The test split is 65.5% monitored traffic. At monitored share π, exact-site pre
 
 ![](figures/fig04_open_world_outcomes.png)
 
-- RF's lower TPR comes from rejection, not confusion. It sends 19.6% of
-  monitored traces to the unmonitored class and confuses only 4.4% with another
-  site. The RF vote is split across 96 classes, and the unmonitored class, trained
-  on 8,000 diverse traces, wins whenever no single site gets a clear majority.
+- Most monitored traces that RF gets wrong are assigned to the unmonitored class
+  (19.6% of monitored traces). Another 4.4% are assigned to a different monitored site.
 - k-NN almost never rejects (4.3% missed) and makes the most site confusions
   (11.1%). With k=1 the model has no notion of confidence.
 - SVM is in between on both kinds of error (11.2% missed, 8.1% confused).
 - In the open world, all three models are correct on 67.0% of test traces and wrong on 7.9%.
-- Trace length: the longest monitored traces are the hardest. Many of them are
-  truncated at about 10,000 cells, which cuts off the end of the page load. RF TPR
-  falls to 69% in the longest quartile, compared with 79–80% in the two shortest.
+- RF had the largest drop in exact-site TPR from the shortest to the longest
+  monitored length quartile (78.8% to 69.1%). Its unmonitored prediction rate
+  rose from 16.2% to 26.8% across those quartiles. k-NN and SVM change little
+  across the same quartiles (82.8% to 82.3% and 77.6% to 78.7%).
 
 ![](figures/fig05_confusion_per_site_recall.png)
 
@@ -247,12 +253,10 @@ The three models put their cost in different places:
   Training parallelises almost perfectly: 10 cores give a 9.1x speed-up. At
   prediction time each tree follows a single root-to-leaf path, so RF is the
   **fastest in batch prediction**: k-NN takes about 6.7× as long and SVM about 55× as long per trace. RF has the largest model file (68.7 MB on disk).
-- **SVM is expensive at prediction.** 76% of the training traces (17,679 of 23,200)
-  become support vectors; in the closed world it is 72%. Each prediction evaluates
-  the RBF kernel against every support vector across 96 x 95 / 2 = 4,560
-  one-vs-one classifiers. So many support vectors mean the classes overlap heavily
-  in feature space: most training points lie on or inside the margin. This is
-  consistent with SVM confusing more sites than RF (Section 7).
+- **SVM is expensive at prediction.** It keeps 76% of the training traces (17,679
+  of 23,200) as support vectors, and 72% in the closed world. Every prediction
+  compares the trace with all of them through the RBF kernel, across
+  96 x 95 / 2 = 4,560 one-vs-one classifiers, which is where the time goes.
 - **Batch vs single-call.** Open-world RF averages 0.06 ms per trace in a batch, while its median single-call latency is 7.5 ms, the highest of the three.
 - In [Part B’s local CV timing](../partB/README.md#evaluation-and-measured-compute-cost), open-world SVM fit plus prediction took 57.5 s per fold with 258 features and 3.3 s with 50.
 
@@ -287,9 +291,13 @@ The exponent is the slope of the log-log plot between 2,900 and 23,200 traces:
 
 ## 9. Robustness
 
-These experiments retrain the models, so Random Forest can differ from Section 4 by
-about 0.5 points (e.g. FPR 2.5–2.7% vs 3.05%); differences of this size are not
-interpreted.
+The experiments in this section were run on a different machine from Section 8:
+a Windows PC (Ryzen 7 5700X3D, 16 threads, 32 GB RAM) instead of the Apple M5.
+Part B's saved models give exactly the same predictions there, and the retrained
+k-NN and SVM models match as well. Only the retrained Random Forest differs slightly:
+with the full training data, its open-world FPR is 2.45–2.70% and its closed-world
+accuracy 88.1%, compared with 3.05% and 87.8% in Section 4. These small differences
+do not affect the trends discussed below.
 
 ### 9.1 Learning curve
 
@@ -298,12 +306,10 @@ interpreted.
 Training traces per site varied from 10 to 160 (all); mean ± std over 3 random
 draws.
 
-- Training accuracy is 99–100% at every size, while test accuracy is still rising
-  at full size: closed-world RF goes from 84.7% at 80 traces per site to 88.1% at
-  160. This is the signature of a variance-limited model. More visits per site
-  would help more than a more complex model would.
-- SVM gains the most from extra data (59.4% to 85.7%), consistent with its complex,
-  overlapping class boundaries (Section 8.1).
+- Training accuracy is 99–100% at every size. Closed-world test accuracy still
+  improves at the largest size tested. For RF, it rises from 84.7% at 80 traces
+  per site to 88.1% at 160.
+- SVM benefits most from extra data, rising from 59.4% to 85.7%.
 
 ### 9.2 Amount of unmonitored training data
 
@@ -329,9 +335,8 @@ Random subsets of 10 to 95 monitored sites; mean ± std over 5 subsets.
 
 - With more sites, more classes compete for the same feature space. Closed-world
   accuracy falls (RF: 94.3% with 10 sites, 88.1% with 95) and false alarms rise.
-- RF degrades most gracefully (FPR 0.1% to 2.7%). k-NN (6.1% to 35.1%) and SVM
-  (2.1% to 14.4%) degrade much faster. Extrapolated to an attacker who monitors
-  thousands of sites, their alarms would quickly become useless.
+- Across the tested range, RF's FPR rose from 0.1% to 2.7%, the smallest increase.
+  k-NN rose from 6.1% to 35.1% and SVM from 2.1% to 14.4%.
 - The unmonitored training set stays at 8,000 traces, so its share also shrinks as
   sites are added; both effects are mixed in the FPR trend.
 
@@ -341,22 +346,23 @@ Random subsets of 10 to 95 monitored sites; mean ± std over 5 subsets.
 
 5-fold design: in each fold, 2 of the 10 subpages of every site are held out of
 training entirely. This is compared with a regular 5-fold split in which every
-subpage appears in training.
+subpage appears in training. Both schemes reuse the final feature list and model
+settings, which were selected without these subpage holdouts.
 
 - The standard split tests new visits to subpages that also appear in training.
   On subpages never seen in training, closed-world accuracy falls by about 30
   points for every model (RF: 88.1% to 56.6%), while FPR barely changes.
 - The models learn **page-level** fingerprints more than **site-level** ones. A
   real attacker would need to crawl as many subpages per site as possible.
-- Differences of 1–2 points between models are within the fold standard deviation
-  (about 7 points) and should not be interpreted.
+- On unseen subpages, the mean closed-world accuracies differ by up to about
+  2 points, and each model's fold standard deviation is about 7 points.
 
 ## 10. Conclusion
 
 | If the priority is | Choose | Why |
 |---|---|---|
 | Few false alarms (realistic, low base rate) | Random Forest | lowest FPR; highest exact-site TPR at the tested FPR targets; best precision under realistic base rates |
-| Detecting as many monitored visits as possible | SVM, or RF with a lower threshold | SVM's default has higher TPR than RF's, but RF reaches the same TPR at a lower FPR |
+| Highest exact-site TPR at the default decision | k-NN | 84.6% exact-site TPR at 35.1% FPR |
 | Cheapest model building | k-NN | near-zero training time, but its FPR is too high for open-world use |
 | Large-scale or frequently retrained deployment | Random Forest | fastest batch prediction, parallel training, and slowest growth in batch prediction time |
 
@@ -366,7 +372,7 @@ subpage appears in training.
    95 sites with 86–88% accuracy, and the cumulative traffic curve carries most of
    the information.
 2. In the open world, the models differ mainly in how they trade missed detections
-   for false alarms. At equal FPR, Random Forest detects the most.
+   for false alarms. RF has the highest exact-site TPR at the tested FPR targets.
 3. Under realistic base rates, FPR decides the usefulness of the attack; even 3%
    is too high when monitored visits are rare.
 4. The models put their cost in different stages (k-NN at prediction, RF at
