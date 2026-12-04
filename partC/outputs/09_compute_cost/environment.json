@@ -1,0 +1,12 @@
+{
+  "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "logical_cpus": 10,
+  "python": "3.14.3",
+  "numpy": "2.5.5",
+  "sklearn": "1.9.1",
+  "joblib": "1.6.0",
+  "n_features_used": 50,
+  "one_core_mode": "n_jobs=1 and threadpoolctl limits=1 (BLAS / OpenMP)",
+  "all_cores_mode": "n_jobs=-1 for k-NN and RF; SVC has no n_jobs and always runs on one core"
+}
