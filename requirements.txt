@@ -1,0 +1,17 @@
+# Team OOD - Website Fingerprinting
+# Python 3.13 or 3.14. Install with: pip install -r requirements.txt
+#
+# Core versions are pinned: partB/src/train_final.py refuses to run with another
+# scikit-learn version, and the saved models in the Part B handoff were written with it.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+
+# Notebooks and figures (Part A/B notebooks, partC/notebooks/visualization.ipynb)
+pandas==3.1.2
+matplotlib==3.11.2
+nbclient==0.11.0
+nbformat==5.11.1
+ipykernel==7.4.0
