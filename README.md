@@ -82,11 +82,14 @@ pip install -r requirements.txt
 ```
 
 `partB/src/train_final.py` checks the scikit-learn version and the SHA-256 of the
-feature file, and stops if either differs from `partB/final_config.json`.
+feature file, and stops if either differs from `partB/final_config.json`
+(`--skip-hash` turns off the feature-file check, see step 2).
 
 ## Reproduce everything
 
-Run from the repository root. Times are for a laptop-class CPU.
+Run from the repository root. Times are for a laptop-class CPU. The commands are
+written for bash; on Windows use Git Bash, or in PowerShell write each multi-line
+command on one line without the trailing `\`.
 
 **1. Features (about 2 minutes).** Rebuilds Part A's feature file from the raw data
 with Part A's preprocessing, feature code and split. It must end with
@@ -97,29 +100,48 @@ python partC/src/make_features.py --data data
 # writes partA_final/outputs/features/features_k40_tNone.npz
 ```
 
-**2. Part B final models (about 1 minute).** Trains the six frozen configurations
-(3 models x 2 scenarios) on the official split and evaluates them on the test set.
+**2. Part B final models.** Part C reads the six fitted models and their test
+predictions from `partB/final_test/` (the folder already holds the committed
+`results.csv`, `run.json` and manifests).
+
+Default: the team's original fitted models. Download the
+[team Drive](https://drive.google.com/drive/folders/1N8QRp40IgKeQtlDlFo00O9lnKunDKSSb)
+folder and copy `predictions.npz` and `models/` from it into `partB/final_test/`.
+These models give the reported numbers exactly on any platform.
+
+Optional: retrain the models (about 1 minute). This trains the six frozen
+configurations (3 models x 2 scenarios) on the official split and evaluates them on
+the test set.
 
 ```bash
 python partB/src/train_final.py \
   --npz partA_final/outputs/features/features_k40_tNone.npz \
   --config partB/final_config.json \
-  --out partB/reproduced_test
+  --out partB/reproduced_test \
+  --skip-hash
 ```
 
-Part C reads the models and predictions from `partB/final_test/`. Copy them there
-(the folder already holds the committed `results.csv`, `run.json` and manifests):
+`train_final.py` compares the SHA-256 of the feature file with
+`partB/final_config.json`. The file rebuilt in step 1 holds the same values but is
+not byte-identical to Part A's original, so without `--skip-hash` the script stops
+with `Feature archive differs from the approved CV input`. With the option it prints
+a warning, continues, and records the hash of the file it used in `run.json`. Leave
+the option out when using Part A's original file. `--out` must be a folder that does
+not exist yet (delete `partB/reproduced_test` before running again).
+
+To run Part C on the retrained models instead of the team's, copy them over:
 
 ```bash
 cp partB/reproduced_test/predictions.npz partB/final_test/
 cp -r partB/reproduced_test/models partB/final_test/
 ```
 
-To use the team's original fitted models instead, unpack `predictions.npz` and
-`models/` from `partB_final_for_partC_v2.zip` [team Drive](https://drive.google.com/drive/folders/1N8QRp40IgKeQtlDlFo00O9lnKunDKSSb) into `partB/final_test/`.
-See the note on Random Forest below for why this matters for exact numbers.
+On x86-64 the retrained Random Forest differs slightly from the reported one, so its
+Part C numbers will not match `partC/RESULTS.md` exactly (see the note on Random
+Forest below).
 
-**3. Part C experiments (about 30-40 minutes in total).**
+**3. Part C experiments (about 40 minutes in total; `09_compute_cost.py` alone takes
+about 12).**
 
 ```bash
 python partC/src/01_reproduce.py       # saved models vs retrained, baselines, timing
@@ -134,8 +156,12 @@ python partC/src/make_report.py        # report.html per experiment + outputs/in
 python partC/src/09_compute_cost.py    # fit / predict cost, all cores vs one core
 ```
 
+`09_compute_cost.py` overwrites `partC/outputs/09_compute_cost/` with timings from
+the machine it runs on. The committed values, RESULTS §8 and fig06-08 were measured
+on the Apple M5 MacBook, so timings and those figures differ on other machines.
+
 Figures: open `partC/notebooks/visualization.ipynb` and run all cells (a few seconds);
-it writes `partC/figures/fig01 ... fig12`.
+it writes the 13 figures `fig01 ... fig12` (including `fig02b`) to `partC/figures/`.
 
 **Optional: the development notebooks.** Part A's analysis notebooks
 (`partA_final/notebooks/01-03`, leakage ablation, feature importance, top-N selection)
@@ -206,12 +232,23 @@ Checked on 2026-12-05 from a fresh copy of the repository, following this README
 
 | Step | Environment | Result |
 |---|---|---|
-| 1. `make_features.py` from the raw pkl files | Google Colab, Linux x86-64, Python 3.13.18, numpy 2.4.6, scikit-learn 1.6.1 | `ALL CHECKS PASSED` (10/10). Feature matrix, labels, split and top-50 columns are identical to Part A's file. Took about 2 minutes |
+| 1. `make_features.py` from the raw pkl files | Google Colab, Linux x86-64, Python 3.13.18, numpy 2.4.6, scikit-learn 1.6.1 | `ALL CHECKS PASSED` (10/10 with `partB/final_test/predictions.npz` in place; on a fresh clone the three Part B checks are skipped and 7 are shown). Feature matrix, labels, split and top-50 columns are identical to Part A's file. Took about 2 minutes |
 | 2. `train_final.py` | Linux x86-64, Python 3.13.18, fresh venv from `requirements.txt` | k-NN and SVM: predictions identical to the reported models (0 of 3,800 / 5,800 rows differ). Random Forest: see note. Took about 1 minute |
 | 3. Loading the team's six saved models | same as step 2 | predictions identical to `partB/final_test/predictions.npz` for all six models (0 rows differ); reported numbers reproduced exactly |
 
 Part C ran `01_reproduce.py` on Windows 11 (x86-64, Python 3.14.5) with the same result
 for the saved models (`partC/outputs/01_reproduce/`).
+
+Checked again on 2026-12-06 on Windows 11 (x86-64, AMD Ryzen 7 5700X3D, Python 3.14.5,
+fresh venv from `requirements.txt`), following steps 1-3 of this README from a fresh
+clone:
+
+| Step | Result |
+|---|---|
+| 1. `make_features.py` | `ALL CHECKS PASSED`. Took 45 seconds |
+| 2. `train_final.py --skip-hash` | k-NN and SVM: 0 rows differ from the reported models. Random Forest: 109 of 3,800 (closed) and 164 of 5,800 (open) rows differ, as in the note below. Took about 1 minute |
+| 3. Part C `01`-`09` and `make_report.py` with the team's saved models | all ten scripts finished without error; every metric in `partC/outputs/01`-`08` is identical to the committed files, only the timing columns differ. Took 40 minutes |
+| Figures notebook | all cells ran, 13 figures written. Took 12 seconds |
 
 **Note on Random Forest.** k-NN and SVM give identical predictions on every machine
 we tried. Random Forest, retrained with the same versions and seed, gives slightly
@@ -220,4 +257,4 @@ an Apple Silicon Mac, while retraining on x86-64 machines (Linux and Windows) gi
 closed accuracy 88.05% and open accuracy 83.47% (TPR 76.18%, FPR 2.70%), about
 0.2-0.3 percentage points higher. Both x86-64 machines agree with each other exactly.
 To reproduce the reported numbers exactly, use the team's saved models (step 2,
-second option); loading them gives the reported predictions on any platform.
+default option); loading them gives the reported predictions on any platform.

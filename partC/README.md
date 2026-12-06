@@ -31,10 +31,9 @@ partC/
     09_compute_cost.py      fit / predict time (all cores vs one core), latency, model size, scaling
     make_report.py          builds report.html per experiment and outputs/index.html
   RESULTS.md                analysis of the project results, with all figures
-  RESULTS_ko.md             Korean version of RESULTS.md (same content)
   notebooks/
     visualization.ipynb     presentation figures (PNG) from all outputs, no training
-  figures/                  fig01 ... fig12 PNG, written by notebooks/visualization.ipynb
+  figures/                  fig01 ... fig12 PNG (13 files, incl. fig02b), written by notebooks/visualization.ipynb
   outputs/
     index.html
     01_reproduce/ ... 08_num_sites/    CSV tables, result.json, report.html
@@ -271,4 +270,5 @@ Closed-world accuracy falls as sites are added (k-NN 94.5% to 86.4%, SVM 94.8% t
   Differences of about 0.5 points in RF results should not be interpreted.
 - `features_k40_tNone.npz` rebuilt by `make_features.py` is not byte-identical to
   Part A's original file (different SHA-256), so `partB/src/train_final.py` rejects
-  it. The values are verified by reproducing Part B's predictions instead.
+  it unless `--skip-hash` is given. The values are verified by reproducing Part B's
+  predictions instead.

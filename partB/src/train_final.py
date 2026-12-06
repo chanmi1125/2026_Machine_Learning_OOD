@@ -19,10 +19,14 @@ def file_sha256(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def train_final(source, config_path, out):
+def train_final(source, config_path, out, skip_hash=False):
     config = json.loads(config_path.read_text())
-    if file_sha256(source) != config["npz_sha256"]:
-        raise ValueError("Feature archive differs from the approved CV input")
+    source_hash = file_sha256(source)
+    if source_hash != config["npz_sha256"]:
+        if not skip_hash:
+            raise ValueError("Feature archive differs from the approved CV input")
+        print("WARNING: feature archive SHA-256 differs from the approved CV input; "
+              "continuing because --skip-hash was given", flush=True)
     if sklearn.__version__ != config["sklearn"] or config["seed"] != SEED:
         raise ValueError("Use the approved scikit-learn version and training seed")
     models = config["models"]
@@ -77,7 +81,8 @@ def train_final(source, config_path, out):
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    provenance = dict(config_sha256=file_sha256(config_path), npz_sha256=config["npz_sha256"],
+    provenance = dict(config_sha256=file_sha256(config_path), npz_sha256=source_hash,
+                      npz_matches_config=source_hash == config["npz_sha256"],
                       python=platform.python_version(), sklearn=sklearn.__version__,
                       numpy=np.__version__, joblib=joblib.__version__, platform=platform.platform(),
                       estimator_jobs={"kNN": -1, "RandomForest": -1, "SVM": None})
@@ -88,5 +93,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("npz", "config", "out"):
         parser.add_argument(f"--{arg}", type=Path, required=True)
+    parser.add_argument("--skip-hash", action="store_true",
+                        help="accept a feature archive whose SHA-256 differs from the config, "
+                             "such as one rebuilt by partC/src/make_features.py")
     args = parser.parse_args()
-    train_final(args.npz, args.config, args.out)
+    train_final(args.npz, args.config, args.out, args.skip_hash)
