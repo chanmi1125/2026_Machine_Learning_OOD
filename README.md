@@ -176,9 +176,7 @@ the final results.
   directions, which almost no unmonitored trace has (TA notice). The difference
   persists up to about packet 35, so all features are computed after removing the
   first 40 packets.
-- **Features.** 758 columns from Part A (statistics, burst and cumulative sequences,
-  direction sequence). All final models use Part A's top-50 columns, in the order
-  stored in `partB/final_config.json`. k-NN and SVM standardise them inside the model.
+- **Features.** 758 columns from Part A: 58 statistics and three sequences (direction 500, burst 100, cumulative 100). Part A's official set has 258 columns (758 minus the raw direction sequence, which lowered open-world TPR). All final models use Part A's top-50 columns, ranked by RF importance; all 50 lie within the 258, and the top-50 vs 258 comparison is in Part B. Column order is stored in partB/final_config.json; k-NN and SVM standardise them inside the model.
 - **Split.** 80:20, stratified by site and subpage, seed 42: 23,200 train / 5,800 test
   (closed world: the monitored 15,200 / 3,800). Every part uses this split.
 - **Scenarios.** Closed world: 95 classes. Open world: 96 classes (unmonitored = -1).
